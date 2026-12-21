@@ -72,6 +72,29 @@ footer a{color:#cfcfcf}
 .vw-th button.on{opacity:1;border-color:#fff}
 @media (max-width:700px){.vw-stage{padding:0 12px}.vw-b{width:42px;height:42px;font-size:20px;background:#000a}.vw-p{left:10px}.vw-n{right:10px}.vw-th{justify-content:flex-start}.grid{columns:2 150px;column-gap:14px}.alb figcaption{font-size:12.5px}.alb.stack{margin-right:10px}.alb.stack .cv{box-shadow:5px 5px 0 -1px #1c1c1c,10px 10px 0 -2px #141414}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== theme: olive & cream ===== */
+:root{--bg:#0E1610;--card:#1A2419;--line:#2E3B2B;--text:#ECDCC3;--ink2:#DCCDB3;--muted:#B4AA95;--dim:#857F6E;--yellow:#F2C230;--red:#E5533C}
+body{background:radial-gradient(ellipse 75% 65% at 50% 38%,#2E3727 0,#172117 55%,#0C140E 100%) fixed,#0E1610}
+.nav{background:#0e1610cc;border-color:#ecdcc31f}
+.nav a{color:var(--ink2)}.nav a:hover,.nav a.here{background:#ecdcc314;color:var(--text)}
+.nav a.cta{background:var(--yellow);color:#141A12}.nav a.cta:hover{background:var(--text)}
+.eyebrow{color:var(--red);letter-spacing:.16em}
+.lead b{color:var(--yellow)}
+.back:hover{color:var(--yellow)}
+.chips{background:#0E1610e6;border-color:#ecdcc314}
+.chip{background:#141E15;border-color:var(--line);color:var(--ink2)}
+.chip:hover{border-color:var(--yellow);color:var(--text)}
+.chip.on{background:var(--yellow);border-color:var(--yellow);color:#141A12}.chip.on i{color:#5a4a14}
+.cv{background:#172117}
+.alb.stack .cv{box-shadow:8px 8px 0 -2px #233021,16px 16px 0 -4px #1A2419}
+.cnt{background:#0C140Ecc;color:var(--yellow)}
+.alb figcaption{color:var(--ink2)}
+footer{border-color:var(--line)}footer a{color:var(--yellow)}
+.vw{background:#0C140Ef7}
+.vw-x,.vw-b{background:#172117;border-color:#ecdcc340;color:var(--text)}
+.vw-x:hover,.vw-b:hover:not(:disabled){background:var(--yellow);color:#141A12}
+.vw-th button.on{border-color:var(--yellow)}
 </style>
 </head>
 <body>
@@ -87,7 +110,7 @@ footer a{color:#cfcfcf}
   <div class="wrap">
     <a class="back" href="index.html#gallery">← Back to home</a>
     <div class="eyebrow">Media &amp; Photo Gallery</div>
-    <h1>Moments from<br>the journey</h1>
+    <h1>Moments from<br><span style="color:transparent;-webkit-text-stroke:2px var(--text)">the journey</span></h1>
     <p class="lead"><b>76 photos</b> across <b>35 moments</b> — awards, ceremonies, dignitaries and community work. Tap any album to see every photo.</p>
   </div>
 </header>
