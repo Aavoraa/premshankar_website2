@@ -578,6 +578,246 @@ footer{background:#1E2D22}
 .leaf.flipped .jp.cvb .cv-hint{opacity:.85}
 .jp.endb{border-radius:0 6px 6px 0}
 .jp.endb .ep-c{font:500 max(10px,3cqw)/1.7 Poppins,sans-serif;color:#F3D27A;margin-top:3cqw}
+
+/* gallery: 3D card tunnel */
+.tun{--P:520px;--R:640px;--cw:200px;--ch:134px;--pitch:148px;--pop:330px;position:relative;height:min(74vh,660px);min-height:440px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 40%,#4A5A40 0,#33443A 45%,#243327 100%);box-shadow:0 30px 70px #3e4d2a40;cursor:grab;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tun.drag{cursor:grabbing}
+.tun.pt{cursor:pointer}
+.tun-view{position:absolute;inset:0;perspective:var(--P);perspective-origin:50% 46%;pointer-events:none}
+.tun:focus-visible{box-shadow:0 0 0 3px #B8861A,0 30px 70px #3e4d2a40}
+.tun-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.tc{position:absolute;left:calc(var(--cw) / -2);top:calc(var(--ch) / -2);width:var(--cw);height:var(--ch);padding:0;border:0;border-radius:8px;overflow:hidden;background:#2B392B;cursor:pointer;backface-visibility:hidden;
+ transform:rotateY(calc(var(--c) * 360deg / var(--cols))) translateY(calc((var(--r) - 1.5) * var(--pitch))) translateZ(calc(var(--R) * -1));
+ transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .5s,filter .5s,box-shadow .4s;box-shadow:0 10px 24px #16221780}
+.tc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tc.hot{box-shadow:0 0 0 2px #F2C230,0 14px 30px #162217b3;filter:brightness(1.08)}
+.tun.has-focus .tc:not(.focus){opacity:.38;filter:saturate(.6)}
+.tc.focus{transform:rotateY(calc(var(--c) * 360deg / var(--cols))) translateY(calc((var(--r) - 1.5) * var(--pitch))) translateZ(calc(var(--R) * -1 + var(--pop)));box-shadow:0 0 0 2px #F2C230,0 30px 60px #121c14cc;opacity:1;filter:none}
+.tun-floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,#24332700,#1D2B20d9);pointer-events:none}
+.tun-top{z-index:3;position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;pointer-events:none}
+.tun-k{padding:8px 16px;border-radius:999px;background:#22301Fb3;backdrop-filter:blur(8px);font:500 12px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ECDCC3}
+.tun-k b{color:#F2C230;font-weight:600}
+.tun-btns{display:flex;gap:8px;pointer-events:auto}
+.tun-b{width:44px;height:44px;border-radius:50%;border:1px solid #ecdcc355;background:#22301Fb3;backdrop-filter:blur(8px);color:#ECDCC3;font-size:20px;cursor:pointer;transition:.2s}
+.tun-b:hover{background:#F2C230;border-color:#F2C230;color:#22301F}
+.tun-cap{z-index:3;position:absolute;left:22px;right:22px;bottom:20px;display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:#22301Fcc;backdrop-filter:blur(10px);border:1px solid #ecdcc322;color:#ECDCC3;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s;pointer-events:none;text-align:left}
+.tun-cap.show{opacity:1;transform:none}
+.tun-n{flex:none;font:600 12px Poppins,sans-serif;letter-spacing:.1em;color:#F2C230}
+.tun-cap p{flex:1;font-size:14.5px;line-height:1.45;margin:0}
+.tun-act{display:none;gap:8px;flex:none}
+.tun.has-focus .tun-act{display:flex}.tun.has-focus .tun-cap{pointer-events:auto}
+.tun-act button{padding:8px 14px;border-radius:999px;border:1px solid #F2C230;background:transparent;color:#F2C230;font:600 12px Poppins,sans-serif;letter-spacing:.06em;cursor:pointer;white-space:nowrap;transition:.2s}
+.tun-act button:hover{background:#F2C230;color:#22301F}
+@media (max-width:760px){.tun{--P:400px;--R:540px;--cw:166px;--ch:112px;--pitch:124px;--pop:250px;height:450px;min-height:0;border-radius:18px}
+ .tun-top{padding:12px}.tun-k{font-size:10px;padding:7px 12px}.tun-b{width:38px;height:38px}
+ .tun-cap{left:12px;right:12px;bottom:12px;flex-wrap:wrap;gap:8px;padding:12px 14px}.tun-cap p{flex:1 1 100%;font-size:13px;order:2}.tun-act{order:3}}
+@media (prefers-reduced-motion:reduce){.tc{transition:opacity .3s}}
+
+/* hero v2: portrait, curved card row, title left, quote right */
+.hero.h2{min-height:100vh;min-height:100svh}
+.h2 .dh-top{align-items:flex-start}
+.h2-chips{display:flex;gap:26px;align-items:center;margin-top:2px;font:400 clamp(11px,.85vw,13px) Poppins,sans-serif;letter-spacing:.04em;color:#ECDCC3b3}
+.h2-chips span{display:inline-flex;align-items:center;gap:8px}
+.h2-chips span+span{padding-left:26px;border-left:1px solid #ECDCC333}
+.h2-chips b{font-weight:500;color:#ECDCC3}
+.h2-chips .dot{width:8px;height:8px;border-radius:50%;background:#F2C230;box-shadow:0 0 0 4px #F2C23033}
+.h2-chips svg{width:13px;height:13px;color:#F2C230}
+@keyframes h2In{from{opacity:0;transform:translateY(24px)}}
+.h2 .dh-photo{z-index:1}
+.h2 .dh-menu{padding:14px 18px;margin:-14px -18px 0 0;border-radius:16px;background:#2A3A2E99;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.h2 .dh-photo img{-webkit-mask-image:linear-gradient(180deg,#1A281D 63%,transparent 72.5%);mask-image:linear-gradient(180deg,#1A281D 63%,transparent 72.5%)}
+.h2-left,.h2-right{position:absolute;z-index:3;bottom:clamp(40px,9vh,96px);animation:h2In 1s cubic-bezier(.2,.75,.2,1) .5s both}
+.h2-left{left:clamp(22px,5.5vw,96px);max-width:min(46vw,560px);text-align:left}
+.h2-k{font:500 clamp(10px,.8vw,12px) Poppins,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ECDCC3b3;margin-bottom:14px}
+.h2-title{font:500 clamp(38px,4.6vw,84px)/1.04 "Playfair Display","Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;text-transform:none;color:#F1E4CC;text-shadow:0 2px 30px #1D2B20aa}
+.h2-cta{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:6px 22px 6px 6px;border-radius:999px;background:#F1E4CC;color:#22301F;font:500 14px Poppins,sans-serif;transition:background .25s,transform .25s}
+.h2-cta i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#22301F;color:#F1E4CC;font-style:normal;font-size:15px;transition:transform .25s}
+.h2-cta:hover{background:#F2C230;color:#22301F}.h2-cta:hover i{transform:translateX(3px)}
+.h2-cta:focus-visible{outline:2px solid #F2C230;outline-offset:3px}
+.h2-right{right:clamp(22px,5.5vw,96px);max-width:min(26vw,320px);text-align:left;animation-delay:.7s}
+.h2-right p{font:400 clamp(15px,1.25vw,20px)/1.4 "Cormorant Garamond",Georgia,serif;color:#ECDCC3cc}
+.h2-right b{font-weight:600;color:#F1E4CC}
+.h2-sig{display:block;margin-top:10px;font:400 clamp(40px,3.4vw,60px)/1 "Herr Von Muellerhoff",cursive;color:#F2C230;rotate:-4deg;transform-origin:left}
+@media (max-width:1100px){.h2-chips{display:none}}
+@media (max-width:760px){
+ .hero.h2{min-height:92vh;min-height:92svh}
+ .h2 .dh-photo img{-webkit-mask-image:linear-gradient(180deg,#1A281D 58%,transparent 86%);mask-image:linear-gradient(180deg,#1A281D 58%,transparent 86%)}
+ .hero.h2::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,#24332700,#243327e6 62%,#243327);pointer-events:none}
+ .h2-left{left:22px;right:22px;bottom:34px;max-width:none}
+ .h2-title{font-size:clamp(36px,11vw,52px)}
+ .h2-cta{margin-top:18px}
+ .h2-right{display:none}}
+@media (prefers-reduced-motion:reduce){.h2-spin{animation:none}.h2-ring,.h2-left,.h2-right{animation:none}}
+
+/* hero: card-tunnel wall behind the portrait */
+.h2-ring{--R:clamp(460px,43vw,900px);--P:calc(var(--R) * .9);--cw:calc(var(--R) * .365);--ch:calc(var(--cw) * .66);--pitch:calc(var(--ch) * 1.1);position:absolute;z-index:0;inset:0;perspective:var(--P);perspective-origin:50% 46%;pointer-events:none;overflow:hidden;animation:h2In 1.6s ease .1s both}
+.h2-par{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--P)) rotateX(var(--px,0deg)) rotateY(var(--py,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.h2-spin{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;animation:h2Spin 150s linear infinite}
+@keyframes h2Spin{to{transform:rotateY(-360deg)}}
+.h2-spin i{position:absolute;left:calc(var(--cw) / -2);top:calc(var(--ch) / -2);width:var(--cw);height:var(--ch);border-radius:8px;overflow:hidden;background:#2B392B;backface-visibility:hidden;transform:rotateY(calc(var(--c) * 360deg / var(--n))) translateY(calc((var(--r) - 2.5) * var(--pitch))) translateZ(calc(var(--R) * -1 + 8px))}
+.h2-spin img{width:100%;height:100%;object-fit:cover;display:block;opacity:.58;filter:saturate(.8)}
+.h2-veil{position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(180deg,#243327cc 0,#24332700 20%,#24332700 55%,#2B392Be6 88%,#2B392B 100%),radial-gradient(ellipse 62% 70% at 50% 44%,#2A3A2E00 0,#2A3A2E66 60%,#243327d9 100%)}
+@media (max-width:760px){.h2-ring{--R:118vw}.h2-spin img{opacity:.5}}
+
+/* journal: casebook-style book — leather cover, thickness, tilt, tape, magnifier */
+.journal::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(118deg,#F2C2302e 0,#F2C23012 22%,#F2C23000 46%),radial-gradient(ellipse 30% 40% at 8% 18%,#F2C23033,transparent 70%)}
+.bk-tilt{position:absolute;inset:0;transform-origin:50% 62%;transform:perspective(2100px) rotateX(9deg) rotateZ(-1deg);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.bk-stage[data-state="closed"] .bk-tilt{transform:perspective(2100px) rotateX(24deg) rotateY(-9deg) rotateZ(5deg) translateY(-2%)}
+.bk-stage[data-state="end"] .bk-tilt{transform:perspective(2100px) rotateX(22deg) rotateY(8deg) rotateZ(-4deg)}
+.bk-board{position:absolute;z-index:0;top:-1.7%;bottom:-1.7%;left:-1.3%;right:-1.3%;border-radius:10px;background:linear-gradient(160deg,#34463A,#223023 60%,#1B281D);box-shadow:0 9px 0 #162017,0 11px 0 #0f1811,0 46px 70px #0d1610cc,0 14px 26px #0d161099;transition:left .9s cubic-bezier(.645,.045,.355,1),right .9s cubic-bezier(.645,.045,.355,1)}
+.bk-board::before{content:"";position:absolute;inset:1.4% 1.1%;border-radius:4px;background:#E9DEC4;box-shadow:0 2px 0 #F3EAD3,0 4px 0 #D9CDB0,0 6px 0 #EFE5CC,0 8px 0 #CDBF9F,0 10px 0 #E6DAC0,3px 0 0 #D9CDB0,-3px 0 0 #D9CDB0}
+.bk-board::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:3.2%;margin-left:-1.6%;background:linear-gradient(90deg,#00000000,#0d161066 45%,#0d161066 55%,#00000000)}
+.bk-stage[data-state="closed"] .bk-board{left:48.7%}.bk-stage[data-state="closed"] .bk-board::after,.bk-stage[data-state="end"] .bk-board::after{display:none}
+.bk-stage[data-state="end"] .bk-board{right:48.7%}
+/* leather cover */
+.jp.lc{padding:0;cursor:pointer;color:#E9CF86;border-radius:3px 10px 10px 3px;background:radial-gradient(ellipse 90% 70% at 32% 18%,#465A46 0,#2F4031 50%,#1F2C21 100%)!important;box-shadow:inset 0 0 0 1px #ecdcc31a,inset -14px -14px 40px #0d161066,0 30px 70px #1A281Dcc}
+.jp.lc::before{content:"";position:absolute;inset:0;opacity:.5;background:radial-gradient(#ffffff0f 1px,transparent 1.3px) 0 0/5px 5px,radial-gradient(#0000001f 1px,transparent 1.4px) 2px 3px/7px 7px;pointer-events:none}
+.jp.lc::after{background:linear-gradient(105deg,#ffffff00 38%,#ffffff24 50%,#ffffff00 62%);background-size:260% 100%;background-position:120% 0;transition:background-position 1.3s}
+.jp.lc:hover::after{background-position:-20% 0}
+.lc-spine{position:absolute;left:0;top:0;bottom:0;width:6.5cqw;background:linear-gradient(90deg,#16221799,#16221700);border-right:1px solid #C9A22766;box-shadow:1.4cqw 0 0 -1cqw #C9A22755}
+.lc-in{position:absolute;inset:7cqw 7cqw 7cqw 11cqw;border:1px solid #C9A227b3;outline:1px solid #C9A22759;outline-offset:-1.8cqw;border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.4cqw;text-align:center;padding:6cqw}
+.lc-k,.lc-m{font:500 max(8px,2.1cqw) Poppins,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#D9BE74cc}
+.lc-t{font:700 10.5cqw/1.08 "Playfair Display",Georgia,serif;letter-spacing:.02em;text-transform:uppercase;background:linear-gradient(135deg,#F7E3A1 0,#C9962A 38%,#FBE7B5 55%,#B8861A 78%,#EFD27E);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #0d161099)}
+.lc-by{font:italic 500 max(11px,4cqw) "Cormorant Garamond",Georgia,serif;color:#E9CF86}
+.lc-orn{width:26cqw;height:1px;background:linear-gradient(90deg,transparent,#C9A227,transparent);position:relative}
+.lc-orn::after{content:"";position:absolute;left:50%;top:50%;width:1.6cqw;height:1.6cqw;margin:-.8cqw;transform:rotate(45deg);background:#C9A227}
+.lc-hint{position:absolute;left:54%;bottom:11cqw;transform:translateX(-50%);padding:1.2cqw 3.4cqw;border-radius:999px;border:1px solid #C9A22799;font:500 max(8px,2cqw) Poppins,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#E9CF86;background:#1F2C2199;transition:opacity .3s;white-space:nowrap}
+.leaf.flipped .lc-hint{opacity:0}
+/* inside cover */
+.jp.ep2{padding:0;background:repeating-linear-gradient(45deg,#3A4D3C 0 2px,#34463A 2px 9px)!important}
+.ep2-in{position:absolute;inset:8cqw 9cqw;padding:8cqw 7cqw;background:#F3EAD3;border-radius:3px;box-shadow:0 1.4cqw 3cqw #0d161066;transform:rotate(-1.2deg);text-align:left;color:#25311F;display:flex;flex-direction:column;justify-content:center}
+.ep2-clip{position:absolute;left:8cqw;top:-3.4cqw;width:3.6cqw;height:10cqw;border:.5cqw solid #9AA3A0;border-radius:2cqw;box-shadow:inset 0 0 0 .5cqw #F3EAD300,1px 1px 2px #0003}
+.ep2-clip::after{content:"";position:absolute;left:.35cqw;right:.35cqw;top:1.6cqw;bottom:.4cqw;border:.4cqw solid #B5BCB9;border-radius:1.4cqw}
+.ep2-k{font:600 max(8px,2cqw) Poppins,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#B4472A}
+.jp.ep2 h3{font:700 8cqw/1.05 "Playfair Display",serif;text-transform:none;color:#25311F;margin:2.4cqw 0 2.6cqw}
+.jp.ep2 p{font-size:max(10px,3.1cqw);line-height:1.55;color:#4d5743}
+.ep2-toc{list-style:none;padding:0;margin:4cqw 0 0}
+.ep2-toc li{display:flex;align-items:baseline;gap:2cqw;padding:1.9cqw 0;border-bottom:1px dashed #B8A67E;font:500 max(11px,3.5cqw) "Cormorant Garamond",serif}
+.ep2-toc span{flex:1}.ep2-toc i{font:600 max(9px,2.5cqw) Poppins,sans-serif;font-style:normal;color:#B8861A}
+.ep2-tip{margin-top:5cqw;font:italic 500 max(10px,3cqw) "Cormorant Garamond",serif;color:#7a7458}
+/* tape on story photos */
+.jp .story .ph,.jp.f:not(.lc) .ph{position:relative}
+.jp .story .ph::before,.jp.f:not(.lc) .ph::before{content:"";position:absolute;z-index:3;left:50%;top:.5cqw;width:17cqw;height:4.4cqw;margin-left:-8.5cqw;transform:rotate(-2.5deg);background:repeating-linear-gradient(90deg,#F2D680b3 0 1.2cqw,#EBCB6Eb3 1.2cqw 2.4cqw);box-shadow:0 1px 3px #0003;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#1A281D 5%,#1A281D 95%,transparent);mask-image:linear-gradient(90deg,transparent 0,#1A281D 5%,#1A281D 95%,transparent)}
+.jp .story:nth-child(even) .ph::before{transform:rotate(3deg)}
+@media (max-width:760px){.bk-tilt,.bk-stage[data-state] .bk-tilt{transform:none}.bk-board{display:none}}
+@media (prefers-reduced-motion:reduce){.bk-tilt,.bk-board{transition:none}}
+
+/* journal: page contents drop in from the top after a turn */
+.jp.drop .dp{animation:jpDrop .75s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--k,0) * 75ms + 380ms)}
+.jp.drop .dp.dp-ph{animation-name:jpDropPh;animation-duration:.9s}
+@keyframes jpDrop{0%{opacity:0;transform:translateY(-70px)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes jpDropPh{0%{opacity:0;transform:translateY(-120px) rotate(var(--tw,-4deg)) scale(1.05)}55%{opacity:1;transform:translateY(6px) rotate(calc(var(--tw,-4deg) * -.25))}78%{transform:translateY(-3px) rotate(0)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jp.drop .dp{animation:none}}
+
+/* leadership: gallery hall you walk through */
+.exp.hg{padding:0;height:calc(100vh + (var(--n) - 1) * 56vh);height:calc(100svh + (var(--n) - 1) * 56vh)}
+.hg-pin{--R:clamp(600px,60vw,1100px);--P:calc(var(--R) * 1.1);--fw:min(calc(var(--R) * .35),38vh);--step:24deg;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;user-select:none;-webkit-user-select:none}
+.hg-room{position:absolute;inset:0;background:linear-gradient(180deg,#EFE4CC 0,#F6EEDD 30%,#F3EAD6 63%,#D9CBAC 63.2%,#E6D9BC 100%)}
+.hg-floor{position:absolute;left:-10%;right:-10%;top:63%;bottom:0;background:radial-gradient(ellipse 60% 100% at 50% 0,#FBF5E8 0,#E9DDC2 45%,#CDBE9C 100%)}
+.hg-room::before{content:"";position:absolute;left:0;right:0;top:61.6%;height:1.6%;background:linear-gradient(180deg,#B8A67E,#D9CBAC)}
+.hg-room::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 42%,transparent 55%,#C9B88F66 100%)}
+.hg-view{position:absolute;inset:0;perspective:var(--P);perspective-origin:50% 47%;cursor:grab;touch-action:pan-y}
+.hg.drag .hg-view{cursor:grabbing}.hg.pt .hg-view{cursor:pointer}
+.hg-ring{position:absolute;left:50%;top:47%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.hg.live .hg-ring{transition:none}
+.hg-f,.hg-wall{position:absolute;left:calc(var(--fw) / -2);top:calc(var(--fw) * -.72);width:var(--fw);transform:rotateY(calc(var(--k) * var(--step) * -1)) translateZ(calc(var(--R) * -1 + 6px))}
+.hg-f{padding:0;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;color:inherit}
+.hg-lamp{position:absolute;left:50%;top:calc(var(--fw) * -.2);width:34%;height:calc(var(--fw) * .035);margin-left:-17%;border-radius:2px 2px 8px 8px;background:linear-gradient(180deg,#3E4D3B,#26331F);box-shadow:0 2px 4px #26331F55}
+.hg-lamp::after{content:"";position:absolute;left:-150%;right:-150%;top:100%;height:calc(var(--fw) * 1.75);background:radial-gradient(ellipse 50% 100% at 50% 0,#FFFDF2 0,#FFF8DCb3 30%,#FFF4CC00 72%);pointer-events:none;opacity:.55;transition:opacity .6s}
+.hg-f.on .hg-lamp::after{opacity:1}
+.hg-pic{--a:calc(var(--fw) * .008);position:relative;display:block;width:100%;aspect-ratio:1/1.2;border-radius:2px;
+ background:linear-gradient(135deg,#7A4A26 0,#5A3318 35%,#6E4222 60%,#40230F 100%);
+ box-shadow:inset 0 0 0 calc(var(--a) * .45) #A06A3A,inset calc(var(--a) * -1) calc(var(--a) * -1) calc(var(--a) * 1.6) #1e0f0580,0 calc(var(--fw) * .08) calc(var(--fw) * .13) #6b5a3459,0 2px 4px #6b5a3450;transition:box-shadow .5s,filter .5s}
+.hg-pic::before{content:"";position:absolute;inset:2.6%;background:#FBF5E8;border-radius:1px;box-shadow:0 0 0 calc(var(--a) * .5) #C9A227,inset 0 0 calc(var(--a) * 3) #6b5a3440}
+.hg-pic img{position:absolute;inset:7.5%;width:85%;height:85%;object-fit:cover;display:block;pointer-events:none;box-shadow:0 0 0 1px #6b5a3440}
+.hg-f.on .hg-pic{filter:brightness(1.06);box-shadow:inset 0 0 0 calc(var(--a) * .45) #A06A3A,inset calc(var(--a) * -1) calc(var(--a) * -1) calc(var(--a) * 1.6) #1e0f0580,0 calc(var(--fw) * .11) calc(var(--fw) * .18) #6b5a3473,0 0 calc(var(--fw) * .1) #F2C23033,0 2px 4px #6b5a3450}
+.hg-plq{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--fw) * .012);margin-top:calc(var(--fw) * .09);padding:calc(var(--fw) * .035) calc(var(--fw) * .05);min-width:62%;max-width:100%;background:#FBF5E8;border:1px solid #D8CAAE;border-radius:2px;box-shadow:0 2px 5px #6b5a3440;text-align:left;color:#26331F}
+.hg-plq b{font:600 calc(var(--fw) * .042) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#B8861A}
+.hg-plq em{font:700 calc(var(--fw) * .068)/1.1 var(--head);font-style:normal;text-transform:uppercase}
+.hg-plq i{font:400 calc(var(--fw) * .043)/1.3 Poppins,sans-serif;font-style:normal;color:#5E6650}
+.hg-wall{top:calc(var(--fw) * -.3);width:calc(var(--fw) * 1.5);left:calc(var(--fw) * -.75);text-align:center;font:700 calc(var(--fw) * .2)/1 var(--head);text-transform:uppercase;color:#26331F2e;letter-spacing:.01em;pointer-events:none}
+.hg:focus-within .hg-f.on .hg-pic{outline:2px solid #26331F;outline-offset:5px}
+.hg-fade{position:absolute;z-index:2;left:0;right:0;pointer-events:none}
+.hg-fade.t{top:0;height:19%;background:linear-gradient(180deg,#EFE4CC 0,#EFE4CCf2 55%,#EFE4CC00 100%)}
+.hg-fade.b{bottom:0;height:24%;background:linear-gradient(180deg,#E3D6B800 0,#E3D6B8e6 45%,#E0D2B2 100%)}
+.hg-top{position:absolute;z-index:3;left:50%;top:86px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;white-space:nowrap;pointer-events:none}
+.hg-top .eyebrow{margin:0}
+.hg-top .eyebrow::after{content:"";display:inline-block;width:26px;height:1px;margin-left:16px;background:var(--cacc);vertical-align:middle}
+.hg-top h2{font-size:clamp(16px,1.4vw,22px);margin:0;color:var(--cink)}.hg-top h2 em{font-style:normal;color:var(--cacc)}
+.hg-arrows{display:flex;gap:8px}
+.hg-arrows button{font:500 13px Poppins,sans-serif;cursor:pointer;transition:.2s}
+.hg-arrows button{width:42px;height:42px;border-radius:50%;border:1px solid #26331F55;background:#FBF5E8cc;color:#26331F;font-size:16px;backdrop-filter:blur(6px)}
+.hg-arrows button:hover:not(:disabled){background:#26331F;color:#F6EEDD}.hg-arrows button:disabled{opacity:.3;cursor:default}
+.hg-now{position:absolute;z-index:3;left:clamp(22px,5.5vw,96px);bottom:clamp(18px,3.6vh,40px);max-width:min(66vw,1100px);text-align:left;pointer-events:none}
+.hg-now.swap h3,.hg-now.swap p{animation:hgUp .55s cubic-bezier(.2,.7,.2,1) both}.hg-now.swap p{animation-delay:.06s}
+@keyframes hgUp{from{opacity:0;transform:translateY(16px)}}
+.hg-k{font:500 clamp(10px,.8vw,12px) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--cmu)}.hg-k b{color:var(--cacc);font-weight:700}
+.hg-now h3{margin:6px 0 4px;font-size:clamp(34px,min(4.6vw,9.5vh),84px);line-height:.95;white-space:nowrap;color:var(--cink)}
+.hg-now p{font-size:clamp(15px,1.25vw,20px);color:var(--cmu)}
+.hg-tags{display:flex;gap:8px;margin-top:12px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .4s}
+.hg.closer .hg-tags{max-height:40px;opacity:1}
+.hg-top,.hg-plq{transition:opacity .45s}
+.hg-plq{opacity:0}.hg-f.on .hg-plq{opacity:1}
+.hg.closer .hg-top,.hg.closer .hg-f .hg-plq{opacity:0}
+.hg-tags span{padding:5px 12px;border-radius:999px;border:1px solid var(--cline);background:var(--ccard);font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cmu)}
+.hg-side{position:absolute;z-index:3;right:clamp(22px,5.5vw,96px);bottom:clamp(18px,3.6vh,40px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
+.hg-hint{font:500 11px/1.7 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cmu);margin:0}
+.hg-arrows button:focus-visible{outline:2px solid var(--cacc);outline-offset:2px}
+@media (max-width:1400px){.hg-pin{--fw:min(calc(var(--R) * .35),36vh)}.hg-ring{top:48%}.hg-view{perspective-origin:50% 48%}}
+@media (max-width:860px){.exp.hg{height:calc(100svh + (var(--n) - 1) * 46vh)}.hg-pin{--R:600px;--fw:min(calc(var(--R) * .4),36vh)}
+ .hg-ring{top:45%}.hg-view{perspective-origin:50% 45%}.hg-top{top:80px;left:22px;transform:none;flex-direction:column;align-items:flex-start;gap:6px}.hg-top .eyebrow::after{display:none}.hg-fade.t{height:22%}.hg-fade.b{height:34%}
+ .hg-now{max-width:calc(100vw - 44px);bottom:22px}.hg-now h3{font-size:clamp(30px,9.6vw,46px);white-space:normal}.hg-hint{display:none}.hg-side{bottom:auto;top:84px;right:22px}}
+@media (prefers-reduced-motion:reduce){.hg-ring{transition:none}.hg-now.swap h3,.hg-now.swap p{animation:none}}
+
+
+/* recognition: cards rolling past like a drum */
+.spot{padding-bottom:40px}
+.ls{position:relative;text-align:left;height:calc(100vh + (var(--n) - 1) * 72vh);height:calc(100svh + (var(--n) - 1) * 72vh);margin-top:-20px}
+.ls-pin{position:sticky;top:0;height:100vh;height:100svh;perspective:1500px;perspective-origin:50% 54%}
+.ls-drum{position:absolute;left:0;right:0;top:54%;height:0;transform-style:preserve-3d}
+.ls-card{position:absolute;left:0;right:0;top:0;transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity}
+.ls-in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(22px,3vw,48px);align-items:center;height:min(64vh,540px);padding:clamp(22px,2.6vw,40px);border-radius:10px;background:#F6EEDD;color:#26331F;box-shadow:0 26px 60px #121c1480}
+.ls-dark .ls-in{background:linear-gradient(140deg,#3A4A35,#2B392B 55%,#22301F);color:#ECDCC3;box-shadow:inset 0 0 0 1px #F2C23066,0 26px 60px #121c1480}
+.ls-k{font:500 12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#5E6650}.ls-k b{color:#B8861A;font-weight:700}
+.ls-dark .ls-k{color:#B4AA95}.ls-dark .ls-k b{color:#F2C230}
+.ls-card h3{margin:16px 0 14px;font-size:clamp(30px,3.4vw,54px);line-height:1;color:#26331F}
+.ls-dark h3{color:#F2C230}
+.ls-card p{font-size:clamp(15px,1.2vw,18px);line-height:1.6;color:#4d5743;max-width:420px}
+.ls-dark p{color:#DCCDB3}
+.ls-view{margin-top:24px;padding:11px 22px;border-radius:999px;border:1px solid #26331F;background:transparent;color:#26331F;font:600 12px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.ls-view:hover{background:#26331F;color:#F6EEDD}
+.ls-dark .ls-view{border-color:#F2C230;color:#F2C230}.ls-dark .ls-view:hover{background:#F2C230;color:#22301F}
+.ls-view:focus-visible{outline:2px solid #B8861A;outline-offset:3px}
+.ls-ph{margin:0;align-self:stretch;min-height:0;border-radius:6px;overflow:hidden;background:#22301F}
+.ls-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ls-dots{position:absolute;z-index:5;right:-46px;top:54%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.ls-dots button{width:34px;height:26px;border:0;background:transparent;font:500 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#B4AA95;opacity:.6;cursor:pointer;text-align:left;position:relative;padding-left:14px;transition:.25s}
+.ls-dots button::before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:currentColor;transition:.25s}
+.ls-dots button:hover{opacity:1}.ls-dots button.on{opacity:1;color:#F2C230;font-weight:700}.ls-dots button.on::before{width:12px;height:2px}
+.ls-dots button:focus-visible{outline:2px solid #F2C230;outline-offset:2px}
+@media (max-width:1300px){.ls-dots{right:-6px;flex-direction:row;top:auto;bottom:18px;left:0;justify-content:center;transform:none}.ls-dots button{text-align:center;padding:0 6px;width:auto}.ls-dots button::before{display:none}}
+@media (max-width:860px){.ls{height:calc(100svh + (var(--n) - 1) * 62vh)}.ls-in{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;gap:14px;padding:16px 16px 22px;align-items:start}.ls-ph{order:-1;aspect-ratio:16/10;align-self:auto}.ls-card h3{font-size:clamp(24px,7.4vw,34px);margin:8px 0 6px}.ls-card p{font-size:14px}.ls-view{margin-top:12px;padding:9px 18px}}
+
+/* about: signature writes itself */
+.ab-sign .sig{position:relative;display:inline-block;cursor:pointer;outline:none}
+.ab-sign .sig:focus-visible{box-shadow:0 0 0 2px #F2C230;border-radius:6px}
+.sig-w{display:inline-block;clip-path:inset(-40% 104% -40% -6%)}
+.ab-sign .motto{opacity:0}
+.ab-sign.in .sig-w{animation:sigWrite 2.6s cubic-bezier(.45,.05,.55,.95) .45s both}
+.ab-sign.in .motto{animation:sigMotto .9s ease 3s both}
+.ab-sign.replay .sig-w,.ab-sign.replay .motto{animation:none}
+@keyframes sigWrite{0%{clip-path:inset(-40% 104% -40% -6%)}40%{clip-path:inset(-40% 61% -40% -6%)}47%{clip-path:inset(-40% 59% -40% -6%)}100%{clip-path:inset(-40% -8% -40% -6%)}}
+@keyframes sigMotto{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sig-w{clip-path:none}.ab-sign .motto{opacity:1}.ab-sign.in .sig-w,.ab-sign.in .motto{animation:none}}
+.ab-facts b{font-variant-numeric:tabular-nums}
+
+/* about: larger signature and a lead "30+ years" figure */
+.ab-sign .sig{font-size:clamp(76px,7.4vw,118px)}
+.ab-sign{align-items:center;margin-top:26px}
+.ab-facts{grid-template-columns:1.55fr 1fr 1fr;align-items:end}
+.ab-facts div:first-child b{font-size:clamp(72px,7.6vw,120px);color:#F2C230;line-height:.9}
+.ab-facts div:first-child span{font-size:14px;letter-spacing:.14em;color:#ECDCC3}
+@media (max-width:640px){.ab-facts{grid-template-columns:1fr 1fr}.ab-facts div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.ab-facts div:nth-child(2){padding-left:0;border-left:0}.ab-sign .sig{font-size:clamp(64px,19vw,84px)}}
 </style>
 </head>
 <body>
@@ -593,19 +833,25 @@ footer{background:#1E2D22}
 </nav>
 
 <!-- HERO -->
-<header class="hero" id="top">
+<header class="hero h2" id="top">
   <div class="dh-top">
     <a class="dh-name" href="#top">Dr. S Prem Shankar</a>
+    <div class="h2-chips"><span><i class="dot"></i>Chairman / <b>Holy Sai Group of Institutions</b></span><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Based in / <b>Chennai, India</b></span></div>
     <nav class="dh-menu" aria-label="Sections">
       <a href="#about">About me</a><a href="#leadership">Leadership</a><a href="#legacy">Key Recognition</a><a href="#journal">The Holy Sai Journal</a><a href="#honours">Academic Honours</a><a href="#gallery">Media</a><a href="#connect">Contact</a>
     </nav>
   </div>
+  <div class="h2-ring" aria-hidden="true" style="--n:16"><div class="h2-par"><div class="h2-spin"><i style="--c:0;--r:0"><img src="images/tun/t01.webp" alt="" decoding="async"></i><i style="--c:1;--r:0"><img src="images/tun/t08.webp" alt="" decoding="async"></i><i style="--c:2;--r:0"><img src="images/tun/t15.webp" alt="" decoding="async"></i><i style="--c:3;--r:0"><img src="images/tun/t22.webp" alt="" decoding="async"></i><i style="--c:4;--r:0"><img src="images/tun/t29.webp" alt="" decoding="async"></i><i style="--c:5;--r:0"><img src="images/tun/t36.webp" alt="" decoding="async"></i><i style="--c:6;--r:0"><img src="images/tun/t43.webp" alt="" decoding="async"></i><i style="--c:7;--r:0"><img src="images/tun/t50.webp" alt="" decoding="async"></i><i style="--c:8;--r:0"><img src="images/tun/t57.webp" alt="" decoding="async"></i><i style="--c:9;--r:0"><img src="images/tun/t64.webp" alt="" decoding="async"></i><i style="--c:10;--r:0"><img src="images/tun/t71.webp" alt="" decoding="async"></i><i style="--c:11;--r:0"><img src="images/tun/t02.webp" alt="" decoding="async"></i><i style="--c:12;--r:0"><img src="images/tun/t09.webp" alt="" decoding="async"></i><i style="--c:13;--r:0"><img src="images/tun/t16.webp" alt="" decoding="async"></i><i style="--c:14;--r:0"><img src="images/tun/t23.webp" alt="" decoding="async"></i><i style="--c:15;--r:0"><img src="images/tun/t30.webp" alt="" decoding="async"></i><i style="--c:0;--r:1"><img src="images/tun/t37.webp" alt="" decoding="async"></i><i style="--c:1;--r:1"><img src="images/tun/t44.webp" alt="" decoding="async"></i><i style="--c:2;--r:1"><img src="images/tun/t51.webp" alt="" decoding="async"></i><i style="--c:3;--r:1"><img src="images/tun/t58.webp" alt="" decoding="async"></i><i style="--c:4;--r:1"><img src="images/tun/t65.webp" alt="" decoding="async"></i><i style="--c:5;--r:1"><img src="images/tun/t72.webp" alt="" decoding="async"></i><i style="--c:6;--r:1"><img src="images/tun/t03.webp" alt="" decoding="async"></i><i style="--c:7;--r:1"><img src="images/tun/t10.webp" alt="" decoding="async"></i><i style="--c:8;--r:1"><img src="images/tun/t17.webp" alt="" decoding="async"></i><i style="--c:9;--r:1"><img src="images/tun/t24.webp" alt="" decoding="async"></i><i style="--c:10;--r:1"><img src="images/tun/t31.webp" alt="" decoding="async"></i><i style="--c:11;--r:1"><img src="images/tun/t38.webp" alt="" decoding="async"></i><i style="--c:12;--r:1"><img src="images/tun/t45.webp" alt="" decoding="async"></i><i style="--c:13;--r:1"><img src="images/tun/t52.webp" alt="" decoding="async"></i><i style="--c:14;--r:1"><img src="images/tun/t59.webp" alt="" decoding="async"></i><i style="--c:15;--r:1"><img src="images/tun/t66.webp" alt="" decoding="async"></i><i style="--c:0;--r:2"><img src="images/tun/t73.webp" alt="" decoding="async"></i><i style="--c:1;--r:2"><img src="images/tun/t04.webp" alt="" decoding="async"></i><i style="--c:2;--r:2"><img src="images/tun/t11.webp" alt="" decoding="async"></i><i style="--c:3;--r:2"><img src="images/tun/t18.webp" alt="" decoding="async"></i><i style="--c:4;--r:2"><img src="images/tun/t25.webp" alt="" decoding="async"></i><i style="--c:5;--r:2"><img src="images/tun/t32.webp" alt="" decoding="async"></i><i style="--c:6;--r:2"><img src="images/tun/t39.webp" alt="" decoding="async"></i><i style="--c:7;--r:2"><img src="images/tun/t46.webp" alt="" decoding="async"></i><i style="--c:8;--r:2"><img src="images/tun/t53.webp" alt="" decoding="async"></i><i style="--c:9;--r:2"><img src="images/tun/t60.webp" alt="" decoding="async"></i><i style="--c:10;--r:2"><img src="images/tun/t67.webp" alt="" decoding="async"></i><i style="--c:11;--r:2"><img src="images/tun/t74.webp" alt="" decoding="async"></i><i style="--c:12;--r:2"><img src="images/tun/t05.webp" alt="" decoding="async"></i><i style="--c:13;--r:2"><img src="images/tun/t12.webp" alt="" decoding="async"></i><i style="--c:14;--r:2"><img src="images/tun/t19.webp" alt="" decoding="async"></i><i style="--c:15;--r:2"><img src="images/tun/t26.webp" alt="" decoding="async"></i><i style="--c:0;--r:3"><img src="images/tun/t33.webp" alt="" decoding="async"></i><i style="--c:1;--r:3"><img src="images/tun/t40.webp" alt="" decoding="async"></i><i style="--c:2;--r:3"><img src="images/tun/t47.webp" alt="" decoding="async"></i><i style="--c:3;--r:3"><img src="images/tun/t54.webp" alt="" decoding="async"></i><i style="--c:4;--r:3"><img src="images/tun/t61.webp" alt="" decoding="async"></i><i style="--c:5;--r:3"><img src="images/tun/t68.webp" alt="" decoding="async"></i><i style="--c:6;--r:3"><img src="images/tun/t75.webp" alt="" decoding="async"></i><i style="--c:7;--r:3"><img src="images/tun/t06.webp" alt="" decoding="async"></i><i style="--c:8;--r:3"><img src="images/tun/t13.webp" alt="" decoding="async"></i><i style="--c:9;--r:3"><img src="images/tun/t20.webp" alt="" decoding="async"></i><i style="--c:10;--r:3"><img src="images/tun/t27.webp" alt="" decoding="async"></i><i style="--c:11;--r:3"><img src="images/tun/t34.webp" alt="" decoding="async"></i><i style="--c:12;--r:3"><img src="images/tun/t41.webp" alt="" decoding="async"></i><i style="--c:13;--r:3"><img src="images/tun/t48.webp" alt="" decoding="async"></i><i style="--c:14;--r:3"><img src="images/tun/t55.webp" alt="" decoding="async"></i><i style="--c:15;--r:3"><img src="images/tun/t62.webp" alt="" decoding="async"></i><i style="--c:0;--r:4"><img src="images/tun/t69.webp" alt="" decoding="async"></i><i style="--c:1;--r:4"><img src="images/tun/t76.webp" alt="" decoding="async"></i><i style="--c:2;--r:4"><img src="images/tun/t07.webp" alt="" decoding="async"></i><i style="--c:3;--r:4"><img src="images/tun/t14.webp" alt="" decoding="async"></i><i style="--c:4;--r:4"><img src="images/tun/t21.webp" alt="" decoding="async"></i><i style="--c:5;--r:4"><img src="images/tun/t28.webp" alt="" decoding="async"></i><i style="--c:6;--r:4"><img src="images/tun/t35.webp" alt="" decoding="async"></i><i style="--c:7;--r:4"><img src="images/tun/t42.webp" alt="" decoding="async"></i><i style="--c:8;--r:4"><img src="images/tun/t49.webp" alt="" decoding="async"></i><i style="--c:9;--r:4"><img src="images/tun/t56.webp" alt="" decoding="async"></i><i style="--c:10;--r:4"><img src="images/tun/t63.webp" alt="" decoding="async"></i><i style="--c:11;--r:4"><img src="images/tun/t70.webp" alt="" decoding="async"></i><i style="--c:12;--r:4"><img src="images/tun/t01.webp" alt="" decoding="async"></i><i style="--c:13;--r:4"><img src="images/tun/t08.webp" alt="" decoding="async"></i><i style="--c:14;--r:4"><img src="images/tun/t15.webp" alt="" decoding="async"></i><i style="--c:15;--r:4"><img src="images/tun/t22.webp" alt="" decoding="async"></i><i style="--c:0;--r:5"><img src="images/tun/t29.webp" alt="" decoding="async"></i><i style="--c:1;--r:5"><img src="images/tun/t36.webp" alt="" decoding="async"></i><i style="--c:2;--r:5"><img src="images/tun/t43.webp" alt="" decoding="async"></i><i style="--c:3;--r:5"><img src="images/tun/t50.webp" alt="" decoding="async"></i><i style="--c:4;--r:5"><img src="images/tun/t57.webp" alt="" decoding="async"></i><i style="--c:5;--r:5"><img src="images/tun/t64.webp" alt="" decoding="async"></i><i style="--c:6;--r:5"><img src="images/tun/t71.webp" alt="" decoding="async"></i><i style="--c:7;--r:5"><img src="images/tun/t02.webp" alt="" decoding="async"></i><i style="--c:8;--r:5"><img src="images/tun/t09.webp" alt="" decoding="async"></i><i style="--c:9;--r:5"><img src="images/tun/t16.webp" alt="" decoding="async"></i><i style="--c:10;--r:5"><img src="images/tun/t23.webp" alt="" decoding="async"></i><i style="--c:11;--r:5"><img src="images/tun/t30.webp" alt="" decoding="async"></i><i style="--c:12;--r:5"><img src="images/tun/t37.webp" alt="" decoding="async"></i><i style="--c:13;--r:5"><img src="images/tun/t44.webp" alt="" decoding="async"></i><i style="--c:14;--r:5"><img src="images/tun/t51.webp" alt="" decoding="async"></i><i style="--c:15;--r:5"><img src="images/tun/t58.webp" alt="" decoding="async"></i></div></div></div>
+  <div class="h2-veil" aria-hidden="true"></div>
   <div class="dh-photo"><img src="images/hero-green-cutout.webp" alt="Dr. S Prem Shankar, Chairman, Holy Sai Group of Institutions" fetchpriority="high"></div>
-  <div class="dh-title">
-    <div class="dh-tw">
-      <div class="dh-it" aria-hidden="true"><span>Dr. S</span><span>Chairman</span></div>
-      <h1 class="dh-big" aria-label="Dr. S Prem Shankar, Chairman"><span style="--i:0">P</span><span style="--i:1">R</span><span style="--i:2">E</span><span class="o" style="--i:3">M</span><span class="gap" aria-hidden="true"></span><span class="o" style="--i:4">S</span><span class="o" style="--i:5">H</span><span class="o" style="--i:6">A</span><span class="o" style="--i:7">N</span><span style="--i:8">K</span><span style="--i:9">A</span><span style="--i:10">R</span></h1>
-    </div>
+  <div class="h2-left">
+    <div class="h2-k">Hi, I'm Dr. S Prem Shankar</div>
+    <h1 class="h2-title" aria-label="Dr. S Prem Shankar, Chairman and Educationist">Chairman &amp;<br>Educationist</h1>
+    <a class="h2-cta" href="#connect"><i aria-hidden="true">→</i>Let's connect</a>
+  </div>
+  <div class="h2-right">
+    <p>“Nothing in life is a problem — <b>everything is a possibility.</b>”</p>
+    <span class="h2-sig" aria-hidden="true">Prem Shankar</span>
   </div>
 </header>
 
@@ -618,25 +864,15 @@ footer{background:#1E2D22}
 </div>
 
 <!-- LEADERSHIP -->
-<section class="exp" id="leadership">
-  <div class="wrap exp-grid">
-    <div class="sticky">
-      <div class="eyebrow rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4 9 15M20 4l-6 16-3-7-7-3z"/></svg>Leadership</div>
-      <h2 class="rv">Many roles.<br>One mission.</h2>
-      <div class="rule"></div>
-      <p class="rv">A legacy of leadership and a vision for the future — his leadership spans multiple roles, all committed to one goal: transforming education.</p>
+<section class="exp hg" id="leadership" style="--n:8" data-items="[[&quot;08&quot;, &quot;Education&quot;, &quot;Chairman&quot;, &quot;Holy Sai Group of Institutions&quot;, &quot;Chennai, Tamil Nadu&quot;], [&quot;07&quot;, &quot;Education&quot;, &quot;Managing Trustee&quot;, &quot;Shiridi Sai Educational &amp; Charitable Trust&quot;, &quot;&quot;], [&quot;06&quot;, &quot;Enterprise&quot;, &quot;Managing Director&quot;, &quot;Primrose Properties&quot;, &quot;&quot;], [&quot;05&quot;, &quot;Association&quot;, &quot;President&quot;, &quot;Tamil Nadu Association for Cambridge Schools (TACS)&quot;, &quot;&quot;], [&quot;04&quot;, &quot;Association&quot;, &quot;Secretary&quot;, &quot;United District Self Financing Schools Association (UDSFSA)&quot;, &quot;&quot;], [&quot;03&quot;, &quot;Foundation&quot;, &quot;Project Director&quot;, &quot;MAA Foundation (MAstering Agriculture)&quot;, &quot;&quot;], [&quot;02&quot;, &quot;Education&quot;, &quot;Founder&quot;, &quot;Yarra Education Group Private Limited&quot;, &quot;&quot;], [&quot;01&quot;, &quot;Advisory&quot;, &quot;Advisory Panel Member&quot;, &quot;Leading educational institutions&quot;, &quot;&quot;]]">
+  <div class="hg-pin">
+    <div class="hg-room" aria-hidden="true"><div class="hg-floor"></div></div>
+    <div class="hg-view"><div class="hg-ring"><div class="hg-wall" style="--k:-1" aria-hidden="true">Many roles.</div><button type="button" class="hg-f" style="--k:0" data-k="0" tabindex="-1" aria-label="Chairman, Holy Sai Group of Institutions"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p1.webp" alt="Dr. S Prem Shankar, standing portrait" decoding="async" draggable="false"></span><span class="hg-plq"><b>08</b><em>Chairman</em><i>Holy Sai Group of Institutions</i></span></button><button type="button" class="hg-f" style="--k:1" data-k="1" tabindex="-1" aria-label="Managing Trustee, Shiridi Sai Educational & Charitable Trust"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p2.webp" alt="At a 2015 Chennai flood relief camp" decoding="async" draggable="false"></span><span class="hg-plq"><b>07</b><em>Managing Trustee</em><i>Shiridi Sai Educational &amp; Charitable Trust</i></span></button><button type="button" class="hg-f" style="--k:2" data-k="2" tabindex="-1" aria-label="Managing Director, Primrose Properties"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p3.webp" alt="Seated in his office" decoding="async" draggable="false"></span><span class="hg-plq"><b>06</b><em>Managing Director</em><i>Primrose Properties</i></span></button><button type="button" class="hg-f" style="--k:3" data-k="3" tabindex="-1" aria-label="President, Tamil Nadu Association for Cambridge Schools (TACS)"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p4.webp" alt="At the Cambridge Schools South Asia Conclave 2024" decoding="async" draggable="false"></span><span class="hg-plq"><b>05</b><em>President</em><i>Tamil Nadu Association for Cambridge Schools (TACS)</i></span></button><button type="button" class="hg-f" style="--k:4" data-k="4" tabindex="-1" aria-label="Secretary, United District Self Financing Schools Association (UDSFSA)"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p5.webp" alt="Speaking at the UDSFSA Annual Awards 2026" decoding="async" draggable="false"></span><span class="hg-plq"><b>04</b><em>Secretary</em><i>United District Self Financing Schools Association (UDSFSA)</i></span></button><button type="button" class="hg-f" style="--k:5" data-k="5" tabindex="-1" aria-label="Project Director, MAA Foundation (MAstering Agriculture)"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p6.webp" alt="Students at the Holy Sai OLC farm" decoding="async" draggable="false"></span><span class="hg-plq"><b>03</b><em>Project Director</em><i>MAA Foundation (MAstering Agriculture)</i></span></button><button type="button" class="hg-f" style="--k:6" data-k="6" tabindex="-1" aria-label="Founder, Yarra Education Group Private Limited"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p7.webp" alt="During the Victoria State, Australia tour" decoding="async" draggable="false"></span><span class="hg-plq"><b>02</b><em>Founder</em><i>Yarra Education Group Private Limited</i></span></button><button type="button" class="hg-f" style="--k:7" data-k="7" tabindex="-1" aria-label="Advisory Panel Member, Leading educational institutions"><span class="hg-lamp" aria-hidden="true"></span><span class="hg-pic"><img src="images/roles/p8.webp" alt="Addressing an audience" decoding="async" draggable="false"></span><span class="hg-plq"><b>01</b><em>Advisory Panel Member</em><i>Leading educational institutions</i></span></button><div class="hg-wall" style="--k:8" aria-hidden="true">One mission.</div></div></div>
+    <div class="hg-fade t" aria-hidden="true"></div><div class="hg-fade b" aria-hidden="true"></div>
+    <div class="hg-top"><div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 4 9 15M20 4l-6 16-3-7-7-3z"/></svg>Leadership</div><h2>Many roles. <em>One mission.</em></h2></div>
+    <div class="hg-now" aria-live="polite"><span class="hg-k">You are walking past <b>08</b> / 08</span><h3>Chairman</h3><p>Holy Sai Group of Institutions</p><span class="hg-tags"></span></div>
+    <div class="hg-side"><p class="hg-hint">Scroll or drag to walk round.<br>Click a picture to look closer.</p><div class="hg-arrows"><button type="button" data-d="-1" aria-label="Previous role">←</button><button type="button" data-d="1" aria-label="Next role">→</button></div></div>
     </div>
-    <div class="cards">
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="1.5"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M3 13h18"/></svg><i>08</i></div><div><h3>Chairman</h3><div class="org">Holy Sai Group of Institutions</div><div class="meta">Chennai, Tamil Nadu</div></div></article>
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="2.6"/><path d="M7 19v-1.5a5 5 0 0 1 10 0V19"/><circle cx="5.5" cy="10" r="2"/><path d="M2 18v-1a3.6 3.6 0 0 1 4.4-3.5"/><circle cx="18.5" cy="10" r="2"/><path d="M22 18v-1a3.6 3.6 0 0 0-4.4-3.5"/></svg><i>07</i></div><div><h3>Managing Trustee</h3><div class="org">Shiridi Sai Educational &amp; Charitable Trust</div></div></article>
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg><i>06</i></div><div><h3>Managing Director</h3><div class="org">Primrose Properties</div></div></article>
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="13" r="7"/><path d="M3 13h14M10 6c2.2 2 2.2 12 0 14M10 6c-2.2 2-2.2 12 0 14"/><path d="M18 3a3 3 0 0 1 3 3c0 2.3-3 5-3 5s-3-2.7-3-5a3 3 0 0 1 3-3z"/><circle cx="18" cy="6" r=".9"/></svg><i>05</i></div><div><h3>President</h3><div class="org">Tamil Nadu Association for Cambridge Schools (TACS)</div></div></article>
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v10"/><path d="M6 3v18h7"/><path d="M9 8h6M9 11h6M9 14h4"/><circle cx="17.5" cy="18.5" r="3.2"/><path d="m16 18.5 1.1 1.1 2-2.1"/></svg><i>04</i></div><div><h3>Secretary</h3><div class="org">United District Self Financing Schools Association (UDSFSA)</div></div></article>
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="3"/><path d="M15 3.5v2M15 12.5v2M9.5 9h2M18.5 9h2M11.1 5.1l1.4 1.4M17.5 11.5l1.4 1.4M11.1 12.9l1.4-1.4M17.5 6.5l1.4-1.4"/><circle cx="7" cy="17" r="2"/><path d="M7 13.5v1.5M7 19v1.5M3.5 17H5M9 17h1.5M4.6 14.6l1 1M8.4 18.4l1 1M4.6 19.4l1-1M8.4 15.6l1-1"/></svg><i>03</i></div><div><h3>Project Director</h3><div class="org">MAA Foundation (MAstering Agriculture)</div></div></article>
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="1"/><path d="M9 20.5h6M12 16.5v4"/><path d="m11 13 3-3 2 1.5 3-4"/><path d="M5.5 13A2.5 2.5 0 1 1 8 10.5H5.5z"/></svg><i>02</i></div><div><h3>Founder</h3><div class="org">Yarra Education Group Private Limited</div></div></article>
-      <article class="role"><div class="num" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="url(#goldLine)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v11H11l-4 4v-4H4z"/><path d="M7.5 8h9M7.5 11h6"/></svg><i>01</i></div><div><h3>Advisory Panel Member</h3><div class="org">Leading educational institutions</div></div></article>
-    </div>
-  </div>
 </section>
 
 <!-- SPOTLIGHT -->
@@ -645,7 +881,10 @@ footer{background:#1E2D22}
     <div class="eyebrow rv">Recognition</div>
     <h2 class="rv dash-title">A legacy of leadership</h2>
     <p class="muted rv spot-lead">A vision for the future — committed to excellence in every leadership role.</p>
-    <div class="sh rv" data-items="[[&quot;Government Honour&quot;, &quot;Tamil Nadu Government Award for supporting education in government schools.&quot;], [&quot;Technology Award&quot;, &quot;Award for Integrating Technology in Education, presented by Eldrok India.&quot;], [&quot;In Good Company&quot;, &quot;With Thiru. J.C.D. Prabhakar, Hon’ble Speaker, Tamil Nadu Legislative Assembly.&quot;], [&quot;QS I-Gauge Gold&quot;, &quot;Global School Rating — Gold for Holy Sai International School, Chennai.&quot;]]"><div class="sh-list" role="tablist" aria-label="Recognitions"><button type="button" role="tab" class="sh-tab on" id="shT0" aria-controls="shP" aria-selected="true" tabindex="0" data-i="0"><span class="sh-n">01</span><span class="sh-l">Government Honour</span><span class="sh-bar"><i></i></span></button><button type="button" role="tab" class="sh-tab" id="shT1" aria-controls="shP" aria-selected="false" tabindex="-1" data-i="1"><span class="sh-n">02</span><span class="sh-l">Technology Award</span><span class="sh-bar"><i></i></span></button><button type="button" role="tab" class="sh-tab" id="shT2" aria-controls="shP" aria-selected="false" tabindex="-1" data-i="2"><span class="sh-n">03</span><span class="sh-l">In Good Company</span><span class="sh-bar"><i></i></span></button><button type="button" role="tab" class="sh-tab" id="shT3" aria-controls="shP" aria-selected="false" tabindex="-1" data-i="3"><span class="sh-n">04</span><span class="sh-l">QS I-Gauge Gold</span><span class="sh-bar"><i></i></span></button></div><div class="sh-stage" id="shP" role="tabpanel" aria-labelledby="shT0" aria-live="polite"><figure class="sh-fig on" data-i="0"><img src="images/gal35.jpeg" alt="Receiving the Tamil Nadu Government Award"></figure><figure class="sh-fig" data-i="1"><img src="images/g11.jpg" alt="Receiving the Award for Integrating Technology in Education from Eldrok India" loading="lazy"></figure><figure class="sh-fig" data-i="2"><img src="images/gal38.jpeg" alt="With the Hon'ble Speaker, Tamil Nadu Legislative Assembly" loading="lazy"></figure><figure class="sh-fig" data-i="3"><img src="images/gal39.jpeg" alt="QS I-Gauge Gold rating" loading="lazy"></figure><div class="sh-cap"><span class="sh-k">Recognition <b>01</b> / 04</span><h3>Government Honour</h3><p>Tamil Nadu Government Award for supporting education in government schools.</p><button type="button" class="sh-view">View photo ↗</button></div><div class="sh-nav"><button type="button" class="sh-prev" aria-label="Previous">←</button><button type="button" class="sh-next" aria-label="Next">→</button></div></div></div>
+    <div class="ls" id="ls" style="--n:4"><div class="ls-pin"><div class="ls-drum"><article class="ls-card ls-dark" style="--i:0"><div class="ls-in"><div class="ls-txt"><span class="ls-k">Recognition <b>01</b> / 04</span><h3>Government Honour</h3><p>Tamil Nadu Government Award for supporting education in government schools.</p><button type="button" class="ls-view" data-src="images/gal35.jpeg" data-cap="Government Honour — Tamil Nadu Government Award for supporting education in government schools.">View photo ↗</button></div><figure class="ls-ph"><img src="images/gal35.jpeg" alt="Receiving the Tamil Nadu Government Award" loading="lazy" style="object-position:42% 30%"></figure></div></article>
+      <article class="ls-card" style="--i:1"><div class="ls-in"><div class="ls-txt"><span class="ls-k">Recognition <b>02</b> / 04</span><h3>Technology Award</h3><p>Award for Integrating Technology in Education, presented by Eldrok India.</p><button type="button" class="ls-view" data-src="images/g11.jpg" data-cap="Technology Award — Award for Integrating Technology in Education, presented by Eldrok India.">View photo ↗</button></div><figure class="ls-ph"><img src="images/g11.jpg" alt="Receiving the Award for Integrating Technology in Education from Eldrok India" loading="lazy" style="object-position:50% 30%"></figure></div></article>
+      <article class="ls-card ls-dark" style="--i:2"><div class="ls-in"><div class="ls-txt"><span class="ls-k">Recognition <b>03</b> / 04</span><h3>In Good Company</h3><p>With Thiru. J.C.D. Prabhakar, Hon’ble Speaker, Tamil Nadu Legislative Assembly.</p><button type="button" class="ls-view" data-src="images/gal38.jpeg" data-cap="In Good Company — With Thiru. J.C.D. Prabhakar, Hon’ble Speaker, Tamil Nadu Legislative Assembly.">View photo ↗</button></div><figure class="ls-ph"><img src="images/gal38.jpeg" alt="With the Hon'ble Speaker, Tamil Nadu Legislative Assembly" loading="lazy" style="object-position:50% 25%"></figure></div></article>
+      <article class="ls-card" style="--i:3"><div class="ls-in"><div class="ls-txt"><span class="ls-k">Recognition <b>04</b> / 04</span><h3>QS I-Gauge Gold</h3><p>Global School Rating — Gold for Holy Sai International School, Chennai.</p><button type="button" class="ls-view" data-src="images/gal39.jpeg" data-cap="QS I-Gauge Gold — Global School Rating — Gold for Holy Sai International School, Chennai.">View photo ↗</button></div><figure class="ls-ph"><img src="images/gal39.jpeg" alt="QS I-Gauge Gold rating" loading="lazy" style="object-position:50% 35%"></figure></div></article></div><div class="ls-dots" role="group" aria-label="Jump to a recognition"><button type="button" data-k="0" aria-label="Government Honour">01</button><button type="button" data-k="1" aria-label="Technology Award">02</button><button type="button" data-k="2" aria-label="In Good Company">03</button><button type="button" data-k="3" aria-label="QS I-Gauge Gold">04</button></div></div></div>
   </div>
 </section>
 
@@ -671,19 +910,8 @@ footer{background:#1E2D22}
     <h2 class="rv dash-title">From the Holy Sai Journal</h2>
     <div class="bk-stage">
     <button class="bk-side l" id="bkSideL" aria-label="Previous page">‹</button><button class="bk-side r" id="bkSideR" aria-label="Next page">›</button>
-    <div class="book" id="book" tabindex="0" aria-label="The Holy Sai Journal, use arrow keys to turn pages">
-      <div class="leaf">
-        <article class="jp f cv" data-next aria-label="The Holy Sai Journal, front cover. Click to open"><img src="images/book/cover.webp" alt="The Holy Sai Journal, maroon cover with a gold lotus"><span class="cv-hint">Click to open</span></article>
-        <article class="jp b endp"><div class="ep-in">
-          <div class="ep-k">The Holy Sai Journal</div>
-          <h3>Welcome</h3>
-          <p>News, ideas and moments from the Holy Sai Group of Institutions, gathered by Dr. S Prem Shankar.</p>
-          <div class="ep-rule"></div>
-          <div class="ep-k">Contents</div>
-          <ol class="ep-toc"><li><span>Front page</span><i>1</i></li><li><span>Awards &amp; Recognition</span><i>4</i></li><li><span>Campus Life</span><i>7</i></li><li><span>Milestones &amp; Partnerships</span><i>10</i></li></ol>
-          <div class="ep-motto">Believe · Build · Become</div>
-        </div></article>
-      </div>
+    <div class="bk-tilt"><div class="book" id="book" tabindex="0" aria-label="The Holy Sai Journal, use arrow keys to turn pages">
+      <div class="bk-board" aria-hidden="true"></div>
       <div class="leaf">
         <article class="jp f">
           <div class="ed"><span>Chennai Edition</span><span class="jdate"></span><span>Believe · Build · Become</span></div>
@@ -694,7 +922,7 @@ footer{background:#1E2D22}
           <div class="k">Event</div>
           <h3>Ignite’25 – Educators Edition</h3>
           <div class="dek">100+ educators inspired by Holy Sai.</div>
-          <div class="ft"><button class="open" data-next>Turn the page →</button></div>
+          <div class="ft"><button class="open" data-next>Open the Journal →</button></div>
           <div class="pg">1</div>
         </article>
         <article class="jp b"><div class="run">The Holy Sai Journal<span>Front page · Page 2</span></div><div class="two"><div class="story"><div class="ph fit"><img class="bk" src="images/blog2.png" alt="" aria-hidden="true"><img src="images/blog2.png" alt="Hands-on sustainability at Pollachi’s Outdoor Learning Center"></div><div class="k">Sustainability</div><h4>Hands-on sustainability at Pollachi’s Outdoor Learning Center</h4></div><div class="story"><div class="ph fit"><img class="bk" src="images/blog3.png" alt="" aria-hidden="true"><img src="images/blog3.png" alt="Compassion in action — standing with the community in times of crisis"></div><div class="k">Community</div><h4>Compassion in action — standing with the community in times of crisis</h4></div></div><div class="pg">2</div></article>
@@ -727,19 +955,7 @@ footer{background:#1E2D22}
         <article class="jp f"><div class="run">The Holy Sai Journal<span>Milestones &amp; Partnerships · Page 11</span></div><div class="two"><div class="story"><div class="ph fit"><img class="bk" src="images/book/b33.webp" alt="" aria-hidden="true"><img src="images/book/b33.webp" alt="Signing of MoU with Sai University in the presence of Mr. Ramani, Chancellor &amp; Dr. Vivek Shivhare, Founding Director-Admissions"></div><div class="k">Partnership</div><h4>Signing of MoU with Sai University in the presence of Mr. Ramani, Chancellor &amp; Dr. Vivek Shivhare, Founding Director-Admissions</h4></div><div class="story"><div class="ph fit"><img class="bk" src="images/book/b31.webp" alt="" aria-hidden="true"><img src="images/book/b31.webp" alt="Handing over first copy of Holy Sai Group of Institutions Prospectus 2024-25 to the Hon’ble Educational Minister"></div><div class="k">Milestone</div><h4>Handing over first copy of Holy Sai Group of Institutions Prospectus 2024-25 to the Hon’ble Educational Minister</h4></div></div><div class="pg">11</div></article>
         <article class="jp b"><div class="run">The Holy Sai Journal<span>Milestones &amp; Partnerships · Page 12</span></div><div class="k">Leadership</div><h3 class="s">In discussion with Education Minister, Mr. Anbil Mahesh and Cambridge International Education CEO, Mr. Peter Philips and other leadership teams</h3><div class="bgal n1"><img src="images/book/b32.webp" alt="In discussion with Education Minister and Cambridge International Education CEO"></div><div class="motto end">Believe | Build | Become</div><button class="open center-open" data-first>↺ Back to the cover</button><div class="pg">12</div></article>
       </div>
-      <div class="leaf">
-        <article class="jp f endp endb"><div class="ep-in">
-          <div class="ep-k">The Holy Sai Journal</div>
-          <h3>Thank you</h3>
-          <p>for reading. Every page is a story of students, teachers and families building something that lasts.</p>
-          <div class="ep-rule"></div>
-          <div class="ep-k">Write to us</div>
-          <p class="ep-c">chairman@holysai.org<br>Holy Sai International School, Chennai</p>
-          <div class="ep-motto">Believe · Build · Become</div>
-        </div></article>
-        <article class="jp b cv cvb" data-first aria-label="The Holy Sai Journal, back cover. Click to go back to the front"><img src="images/book/back.webp" alt="Back cover of The Holy Sai Journal with a gold lotus"><span class="cv-hint">Back to front cover</span></article>
-      </div>
-    </div>
+      </div></div>
     </div>
     <div class="bk-ctrl">
       <button id="bkPrev" aria-label="Previous">‹</button>
@@ -778,11 +994,11 @@ footer{background:#1E2D22}
       <p class="ab-lead rv">With over <b>30 years of excellence in education</b>, Dr. S Prem Shankar has been at the forefront of <b>transforming education through purpose-driven leadership</b>.</p>
       <p class="ab-text rv">A legacy of leadership, a vision for the future — building foundations for future generations and redefining educational standards together.</p>
       <div class="ab-facts rv">
-        <div><b>30+</b><span>Years in education</span></div>
-        <div><b>8</b><span>Leadership roles</span></div>
-        <div><b>2</b><span>Doctorates in Education</span></div>
+        <div><b data-count="30">30</b><span>Years in education</span></div>
+        <div><b data-count="8">8</b><span>Leadership roles</span></div>
+        <div><b data-count="2">2</b><span>Doctorates in Education</span></div>
       </div>
-      <div class="ab-sign rv"><span class="sig">Prem Shankar</span><span class="motto">Believe · Build · Become</span></div>
+      <div class="ab-sign rv"><span class="sig" role="button" tabindex="0" aria-label="Signature of Prem Shankar. Press to replay the writing"><span class="sig-w">Prem Shankar</span></span><span class="motto">Believe · Build · Become</span></div>
     </div>
   </div>
 </section>
@@ -794,16 +1010,11 @@ footer{background:#1E2D22}
       <div><div class="eyebrow rv">Media &amp; Photo Gallery</div><h2 class="rv">A gallery of<br>moments</h2></div>
       <a class="btn ghost rv" href="gallery.html">View full gallery →</a>
     </div>
-      <div class="acc rv">
-      <figure class="acc-p on" tabindex="0" role="button" aria-label="Tamil Nadu Government Award for supporting education in government schools"><img src="images/gal35.jpeg" alt="Tamil Nadu Government Award for supporting education in government schools"><span class="acc-n">01</span><figcaption class="acc-c"><span class="acc-k">01 / 08</span>Tamil Nadu Government Award for supporting education in government schools</figcaption></figure>
-      <figure class="acc-p" tabindex="0" role="button" aria-label="In discussion with Education Minister Mr. Anbil Mahesh and Cambridge International Education CEO Mr. Peter Philips"><img src="images/g18.jpeg" alt="In discussion with Education Minister Mr. Anbil Mahesh and Cambridge International Education CEO Mr. Peter Philips"><span class="acc-n">02</span><figcaption class="acc-c"><span class="acc-k">02 / 08</span>In discussion with Education Minister Mr. Anbil Mahesh and Cambridge International Education CEO Mr. Peter Philips</figcaption></figure>
-      <figure class="acc-p" tabindex="0" role="button" aria-label="At the Cambridge Schools South Asia Conclave 2024"><img src="images/g10.jpg" alt="At the Cambridge Schools South Asia Conclave 2024"><span class="acc-n">03</span><figcaption class="acc-c"><span class="acc-k">03 / 08</span>At the Cambridge Schools South Asia Conclave 2024</figcaption></figure>
-      <figure class="acc-p" tabindex="0" role="button" aria-label="Signing of MoU with Sai University in the presence of Mr. Ramani, Chancellor &amp; Dr. Vivek Shivhare, Founding Director-Admissions"><img src="images/g20.jpeg" alt="Signing of MoU with Sai University in the presence of Mr. Ramani, Chancellor &amp; Dr. Vivek Shivhare, Founding Director-Admissions"><span class="acc-n">04</span><figcaption class="acc-c"><span class="acc-k">04 / 08</span>Signing of MoU with Sai University in the presence of Mr. Ramani, Chancellor &amp; Dr. Vivek Shivhare, Founding Director-Admissions</figcaption></figure>
-      <figure class="acc-p" tabindex="0" role="button" aria-label="Award for Integrating Technology in Education from Eldrok India"><img src="images/g11.jpg" alt="Award for Integrating Technology in Education from Eldrok India"><span class="acc-n">05</span><figcaption class="acc-c"><span class="acc-k">05 / 08</span>Award for Integrating Technology in Education from Eldrok India</figcaption></figure>
-      <figure class="acc-p" tabindex="0" role="button" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/g14.jpg" alt="Investiture Ceremony&#x27;26 @ Holy Sai International School"><span class="acc-n">06</span><figcaption class="acc-c"><span class="acc-k">06 / 08</span>Investiture Ceremony&#x27;26 @ Holy Sai International School</figcaption></figure>
-      <figure class="acc-p" tabindex="0" role="button" aria-label="During the Victoria State, Australia tour 2023-24"><img src="images/g16.jpg" alt="During the Victoria State, Australia tour 2023-24"><span class="acc-n">07</span><figcaption class="acc-c"><span class="acc-k">07 / 08</span>During the Victoria State, Australia tour 2023-24</figcaption></figure>
-      <figure class="acc-p" tabindex="0" role="button" aria-label="Honouring Mr. Anbil Mahesh Poyyamozhi, School Education Minister of Tamil Nadu, at the Grand Annual Event 2025"><img src="images/g23.jpeg" alt="Honouring Mr. Anbil Mahesh Poyyamozhi, School Education Minister of Tamil Nadu, at the Grand Annual Event 2025"><span class="acc-n">08</span><figcaption class="acc-c"><span class="acc-k">08 / 08</span>Honouring Mr. Anbil Mahesh Poyyamozhi, School Education Minister of Tamil Nadu, at the Grand Annual Event 2025</figcaption></figure>
-  </div>
+      <div class="tun rv" id="tun" tabindex="0" role="group" aria-label="3D photo wall. Drag or use the arrow keys to look around, Enter to bring a photo forward" style="--cols:19">
+      <div class="tun-view"><div class="tun-ring"><button type="button" class="tc" style="--c:0;--r:0" data-full="images/media/m01.jpg" tabindex="-1" aria-label="With Mr. S. Jagathrakshakan, Lok Sabha MP"><img src="images/tun/t01.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:1;--r:0" data-full="images/media/m03.jpg" tabindex="-1" aria-label="Addressing @ Mind and Matter"><img src="images/tun/t02.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:2;--r:0" data-full="images/media/m02.jpg" tabindex="-1" aria-label="Addressing @ Mind and Matter"><img src="images/tun/t03.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:3;--r:0" data-full="images/media/m04.jpg" tabindex="-1" aria-label="Addressing @ Mind and Matter"><img src="images/tun/t04.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:4;--r:0" data-full="images/media/m06.jpg" tabindex="-1" aria-label="With Thiru.J.C.D.Prabhakar, Hon’ble Speaker, Tamil Nadu Legislative Assembly"><img src="images/tun/t05.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:5;--r:0" data-full="images/media/m05.jpg" tabindex="-1" aria-label="Addressing @ Mind and Matter"><img src="images/tun/t06.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:6;--r:0" data-full="images/media/m07.jpg" tabindex="-1" aria-label="With Thiru Aadhav Arjuna Minister for Public Works and Sports Development, Government of Tamil Nadu"><img src="images/tun/t07.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:7;--r:0" data-full="images/media/m09.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t08.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:8;--r:0" data-full="images/media/m08.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t09.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:9;--r:0" data-full="images/media/m10.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t10.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:10;--r:0" data-full="images/media/m16.jpg" tabindex="-1" aria-label="Honouring Mr. T.M.Anbarasan, Minister for MS&amp;ME Government of Tamil Nadu on the inauguration of Holy Sai Basketball Turf"><img src="images/tun/t11.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:11;--r:0" data-full="images/media/m11.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t12.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:12;--r:0" data-full="images/media/m17.jpg" tabindex="-1" aria-label="Honouring Mr. Anbil Mahesh Poyyamozhi, the School Education Minister of Tamil Nadu on the occasion of our Grand Annual Event 2025"><img src="images/tun/t13.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:13;--r:0" data-full="images/media/m12.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t14.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:14;--r:0" data-full="images/media/m18.jpg" tabindex="-1" aria-label="Award from Educational Minister Mr. Sengottaiyan"><img src="images/tun/t15.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:15;--r:0" data-full="images/media/m13.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t16.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:16;--r:0" data-full="images/media/m19.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t17.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:17;--r:0" data-full="images/media/m14.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t18.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:18;--r:0" data-full="images/media/m28.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t19.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:0;--r:1" data-full="images/media/m15.jpg" tabindex="-1" aria-label="Investiture Ceremony&#x27;26 @ Holy Sai International School"><img src="images/tun/t20.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:1;--r:1" data-full="images/media/m41.jpg" tabindex="-1" aria-label="7th International Robotics Competition 2026 by Robotica"><img src="images/tun/t21.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:2;--r:1" data-full="images/media/m20.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t22.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:3;--r:1" data-full="images/media/m45.jpg" tabindex="-1" aria-label="At the Cambridge Schools South Asia Conclave 2024"><img src="images/tun/t23.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:4;--r:1" data-full="images/media/m21.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t24.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:5;--r:1" data-full="images/media/m46.jpg" tabindex="-1" aria-label="During the Victoria State, Australia tour 2023-24"><img src="images/tun/t25.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:6;--r:1" data-full="images/media/m22.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t26.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:7;--r:1" data-full="images/media/m47.jpg" tabindex="-1" aria-label="Handing over first copy of Holy Sai Group of Institutions Prospectus 2024-25 to the Hon’ble Educational Minister"><img src="images/tun/t27.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:8;--r:1" data-full="images/media/m23.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t28.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:9;--r:1" data-full="images/media/m48.jpg" tabindex="-1" aria-label="Felicitating Mr. Padappai M. Manoharan, Secretary-DMK, Kundrathur Union"><img src="images/tun/t29.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:10;--r:1" data-full="images/media/m24.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t30.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:11;--r:1" data-full="images/media/m49.jpg" tabindex="-1" aria-label="In discussion with Education Minister, Mr.Anbil Mahesh and Cambridge International Education CEO, Mr. Peter Philips and other leadership teams"><img src="images/tun/t31.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:12;--r:1" data-full="images/media/m25.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t32.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:13;--r:1" data-full="images/media/m50.jpg" tabindex="-1" aria-label="Signing of MoU with Sai University in the presence of Mr. Ramani, Chancellor &amp; Dr. Vivek Shivhare, Founding Director-Admissions"><img src="images/tun/t33.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:14;--r:1" data-full="images/media/m26.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t34.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:15;--r:1" data-full="images/media/m51.jpg" tabindex="-1" aria-label="Award for Integrating Technology in Education from Eldrok India"><img src="images/tun/t35.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:16;--r:1" data-full="images/media/m27.jpg" tabindex="-1" aria-label="School Sports Excellence Awards hosted by Sportylife India Pvt. Ltd"><img src="images/tun/t36.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:17;--r:1" data-full="images/media/m52.jpg" tabindex="-1" aria-label="Connect’ing with nature @ Holy Sai OLC farm"><img src="images/tun/t37.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:18;--r:1" data-full="images/media/m29.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t38.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:0;--r:2" data-full="images/media/m53.jpg" tabindex="-1" aria-label="Sports Day 2024 celebrations @ Chennai campus"><img src="images/tun/t39.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:1;--r:2" data-full="images/media/m30.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t40.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:2;--r:2" data-full="images/media/m54.jpg" tabindex="-1" aria-label="Felicitating Dr. Raja Hussain, the Registrar of Crescent University @ Chennai campus"><img src="images/tun/t41.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:3;--r:2" data-full="images/media/m31.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t42.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:4;--r:2" data-full="images/media/m55.jpg" tabindex="-1" aria-label="2018 – Kerala floods relief materials support"><img src="images/tun/t43.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:5;--r:2" data-full="images/media/m32.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t44.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:6;--r:2" data-full="images/media/m56.jpg" tabindex="-1" aria-label="2015 Chennai Floods Camps"><img src="images/tun/t45.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:7;--r:2" data-full="images/media/m33.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t46.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:8;--r:2" data-full="images/media/m60.jpg" tabindex="-1" aria-label="Addressing in TV channels"><img src="images/tun/t47.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:9;--r:2" data-full="images/media/m34.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t48.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:10;--r:2" data-full="images/media/m62.jpg" tabindex="-1" aria-label="Honouring Educational Minister Mr. Vaigai Selvan – 2012"><img src="images/tun/t49.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:11;--r:2" data-full="images/media/m35.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t50.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:12;--r:2" data-full="images/media/m63.jpg" tabindex="-1" aria-label="Receiving Mr. Thangam Thennarasu, Education Minister - 2009"><img src="images/tun/t51.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:13;--r:2" data-full="images/media/m36.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t52.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:14;--r:2" data-full="images/media/m65.jpg" tabindex="-1" aria-label="With Mr. Ramakrishnan, State President of Communist Party of India"><img src="images/tun/t53.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:15;--r:2" data-full="images/media/m37.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t54.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:16;--r:2" data-full="images/media/m66.jpg" tabindex="-1" aria-label="Felicitating Mr. Vikrama Raja, State President of Merchant Association"><img src="images/tun/t55.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:17;--r:2" data-full="images/media/m38.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t56.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:18;--r:2" data-full="images/media/m67.jpg" tabindex="-1" aria-label="Sports Meet 2019"><img src="images/tun/t57.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:0;--r:3" data-full="images/media/m39.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t58.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:1;--r:3" data-full="images/media/m68.jpg" tabindex="-1" aria-label="Addressing in Various Institutions"><img src="images/tun/t59.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:2;--r:3" data-full="images/media/m40.jpg" tabindex="-1" aria-label="UDSFSA Annual Awards 2026"><img src="images/tun/t60.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:3;--r:3" data-full="images/media/m70.jpg" tabindex="-1" aria-label="Representing Tamil Nadu state at Cambridge Community Meet in Bangalore"><img src="images/tun/t61.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:4;--r:3" data-full="images/media/m42.jpg" tabindex="-1" aria-label="7th International Robotics Competition 2026 by Robotica"><img src="images/tun/t62.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:5;--r:3" data-full="images/media/m73.jpg" tabindex="-1" aria-label="Receiving Director of School Education Dr.Kannapan"><img src="images/tun/t63.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:6;--r:3" data-full="images/media/m43.jpg" tabindex="-1" aria-label="7th International Robotics Competition 2026 by Robotica"><img src="images/tun/t64.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:7;--r:3" data-full="images/media/m74.jpg" tabindex="-1" aria-label="With Honourable MP Mr. Kamal Hassan"><img src="images/tun/t65.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:8;--r:3" data-full="images/media/m44.jpg" tabindex="-1" aria-label="7th International Robotics Competition 2026 by Robotica"><img src="images/tun/t66.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:9;--r:3" data-full="images/media/m75.jpg" tabindex="-1" aria-label="With Mr. M.S. Shanmugam IAS, Secretary to the Chief Minister of Tamil Nadu"><img src="images/tun/t67.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:10;--r:3" data-full="images/media/m57.jpg" tabindex="-1" aria-label="2015 Chennai Floods Camps"><img src="images/tun/t68.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:11;--r:3" data-full="images/media/m76.jpg" tabindex="-1" aria-label="With Mr. V. Irai Anbu IAS, Chief Secretary, Government of Tamil Nadu"><img src="images/tun/t69.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:12;--r:3" data-full="images/media/m58.jpg" tabindex="-1" aria-label="2015 Chennai Floods Camps"><img src="images/tun/t70.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:13;--r:3" data-full="images/media/m59.jpg" tabindex="-1" aria-label="2015 Chennai Floods Camps"><img src="images/tun/t71.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:14;--r:3" data-full="images/media/m61.jpg" tabindex="-1" aria-label="Addressing in TV channels"><img src="images/tun/t72.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:15;--r:3" data-full="images/media/m64.jpg" tabindex="-1" aria-label="Receiving Mr. Thangam Thennarasu, Education Minister - 2009"><img src="images/tun/t73.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:16;--r:3" data-full="images/media/m69.jpg" tabindex="-1" aria-label="Addressing in Various Institutions"><img src="images/tun/t74.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:17;--r:3" data-full="images/media/m71.jpg" tabindex="-1" aria-label="Representing Tamil Nadu state at Cambridge Community Meet in Bangalore"><img src="images/tun/t75.webp" alt="" loading="lazy" decoding="async" draggable="false"></button><button type="button" class="tc" style="--c:18;--r:3" data-full="images/media/m72.jpg" tabindex="-1" aria-label="Representing Tamil Nadu state at Cambridge Community Meet in Bangalore"><img src="images/tun/t76.webp" alt="" loading="lazy" decoding="async" draggable="false"></button></div><div class="tun-floor" aria-hidden="true"></div></div>
+      <div class="tun-top"><span class="tun-k"><b>76</b> moments · drag to look around</span><span class="tun-btns"><button type="button" class="tun-b" data-d="-1" aria-label="Look left">‹</button><button type="button" class="tun-b" data-d="1" aria-label="Look right">›</button></span></div>
+      <div class="tun-cap" aria-live="polite"><span class="tun-n"></span><p></p><span class="tun-act"><button type="button" class="tun-open">Open photo ↗</button><button type="button" class="tun-x">Close ×</button></span></div>
+    </div>
   </div>
 </section>
 
@@ -863,6 +1074,91 @@ footer{background:#1E2D22}
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button aria-label="Close">×</button><div><img alt=""><p></p></div></div>
 
 <script>
+// about: replay the signature writing on click
+(()=>{const box=document.querySelector('.ab-sign'),sig=box&&box.querySelector('.sig');if(!sig)return;const replay=()=>{if(!box.classList.contains('in'))return;box.classList.add('replay');void box.offsetWidth;box.classList.remove('replay')};
+sig.addEventListener('click',replay);sig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();replay()}})})();
+// recognition: cards rolling past like a drum
+(()=>{const root=document.getElementById('ls');if(!root)return;const cards=[...root.querySelectorAll('.ls-card')],dots=[...root.querySelectorAll('.ls-dots button')],N=cards.length,still=matchMedia('(prefers-reduced-motion:reduce)').matches;let act=-1;
+const span=()=>root.offsetHeight-innerHeight,posOf=()=>{const sp=span();return Math.max(0,Math.min(1,sp>0?-root.getBoundingClientRect().top/sp:0))*(N-1)};
+const upd=()=>{const pos=posOf(),h=cards[0].firstElementChild.offsetHeight,R=h*.86;
+ cards.forEach((c,i)=>{const d=i-pos,a=Math.abs(d),ang=Math.max(-118,Math.min(118,d*66));
+  c.style.transform=still?'translateY(-50%)':'translateY(-50%) translateZ('+(-R).toFixed(1)+'px) rotateX('+(-ang).toFixed(2)+'deg) translateZ('+R.toFixed(1)+'px)';
+  const o=still?(Math.round(pos)===i?1:0):Math.max(0,1-Math.max(0,a-.5)/.62);c.style.opacity=o.toFixed(3);c.style.visibility=o<=0?'hidden':'visible';c.style.zIndex=100-Math.round(a*10);c.style.pointerEvents=a<.5?'auto':'none';
+  c.firstElementChild.style.filter=a>.02?'brightness('+Math.max(.55,1-a*.42).toFixed(3)+')':''});
+ const k=Math.round(pos);if(k!==act){act=k;dots.forEach((b,i)=>{b.classList.toggle('on',i===k);i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});cards.forEach((c,i)=>{c.setAttribute('aria-hidden',i!==k);const v=c.querySelector('.ls-view');if(v)v.tabIndex=i===k?0:-1})}};
+const goTo=k=>{const top=root.getBoundingClientRect().top+scrollY;scrollTo({top:top+span()*k/(N-1),behavior:still?'auto':'smooth'})};
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+dots.forEach((b,i)=>b.addEventListener('click',()=>goTo(i)));
+root.addEventListener('click',e=>{const b=e.target.closest('.ls-view');if(!b)return;const lb=document.getElementById('lb');lb.querySelector('img').src=b.dataset.src;lb.querySelector('img').alt=b.dataset.cap;lb.querySelector('p').textContent=b.dataset.cap;lb.classList.add('open')})})();
+// leadership: gallery hall you walk through
+(()=>{const sec=document.querySelector('.exp.hg');if(!sec)return;const pin=sec.querySelector('.hg-pin'),view=sec.querySelector('.hg-view'),ring=sec.querySelector('.hg-ring'),frames=[...sec.querySelectorAll('.hg-f')],items=JSON.parse(sec.dataset.items),now=sec.querySelector('.hg-now'),arrows=[...sec.querySelectorAll('.hg-arrows button')],N=frames.length,STEP=24,smooth=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+let act=-1,closer=false,drag=null,moved=0,liveT=0;
+const span=()=>sec.offsetHeight-innerHeight,posOf=()=>{const sp=span();return Math.max(0,Math.min(1,sp>0?-sec.getBoundingClientRect().top/sp:0))*(N-1)};
+const radius=()=>innerWidth<=860?600:Math.max(600,Math.min(1100,innerWidth*.6));
+const upd=()=>{const pos=posOf(),R=radius(),P=R*1.1,z=P-R*.3+(closer?R*.4:0);
+ ring.style.transform='translateZ('+z.toFixed(1)+'px) rotateY('+(pos*STEP).toFixed(3)+'deg)';
+ const k=Math.round(pos);if(k!==act){act=k;const v=items[k];frames.forEach((f,i)=>{f.classList.toggle('on',i===k);f.tabIndex=i===k?0:-1});now.querySelector('.hg-k b').textContent=v[0];now.querySelector('h3').textContent=v[2];now.querySelector('p').textContent=v[3];now.querySelector('.hg-tags').innerHTML='';[v[1],v[4]].filter(Boolean).forEach(t=>{const e=document.createElement('span');e.textContent=t;now.querySelector('.hg-tags').appendChild(e)});now.classList.remove('swap');now.offsetWidth;now.classList.add('swap');arrows[0].disabled=k===0;arrows[1].disabled=k===N-1}
+ if(closer&&Math.abs(pos-act)>.35)setCloser(false)};
+const setCloser=on=>{closer=on;sec.classList.toggle('closer',on);upd()};
+const goTo=k=>{k=Math.max(0,Math.min(N-1,k));const top=sec.getBoundingClientRect().top+scrollY;scrollTo({top:top+span()*k/(N-1),behavior:smooth?'smooth':'auto'})};
+addEventListener('scroll',()=>{sec.classList.add('live');clearTimeout(liveT);liveT=setTimeout(()=>sec.classList.remove('live'),140);upd()},{passive:true});addEventListener('resize',upd);upd();
+const pick=e=>{let best=null,bd=9;frames.forEach((f,i)=>{const d=Math.abs(i-posOf());if(d>2.4)return;const r=f.querySelector('.hg-pic').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&d<bd){bd=d;best=i}});return best};
+view.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:scrollY};moved=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));if(moved>6){sec.classList.add('drag');const R=radius(),per=span()/(N-1)/(R*.37);scrollTo(0,drag.y-dx*per)}});
+addEventListener('pointerup',()=>{if(!drag)return;drag=null;sec.classList.remove('drag');if(moved>6)goTo(Math.round(posOf()))});
+view.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!drag)sec.classList.toggle('pt',pick(e)!==null)});
+view.addEventListener('click',e=>{if(moved>6){moved=0;return}const k=pick(e);if(k===null){if(closer)setCloser(false);return}if(k!==act)goTo(k);else setCloser(!closer)});
+arrows.forEach(b=>b.addEventListener('click',()=>{setCloser(false);goTo(act+(+b.dataset.d))}));
+frames.forEach((f,k)=>f.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();goTo(act+1)}else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goTo(act-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();setCloser(!closer)}else if(e.key==='Escape')setCloser(false)}));
+})();
+// journal: page contents drop in from the top after each turn
+(()=>{const book=document.getElementById('book'),num=document.getElementById('bkNum');if(!book||!num||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const faces=[...book.querySelectorAll('.jp')],leaves=[...book.querySelectorAll('.leaf')];
+faces.forEach(f=>{[...f.querySelectorAll(':scope > *:not(.pg):not(.two):not(.bgal), :scope > .two > *, :scope > .bgal > *')].forEach((el,k)=>{el.classList.add('dp');el.style.setProperty('--k',k);if(el.matches('.ph,.story,img,.row')){el.classList.add('dp-ph');el.style.setProperty('--tw',(k%2?4:-4)+'deg')}})});
+let seen=false;
+const run=()=>{if(!seen)return;const n=book.querySelectorAll('.leaf.flipped').length,vis=[];if(n>0)vis.push(leaves[n-1].querySelector('.jp.b'));if(n<leaves.length)vis.push(leaves[n].querySelector('.jp.f'));
+ faces.forEach(f=>f.classList.remove('drop'));void book.offsetWidth;vis.forEach(f=>f&&f.classList.add('drop'))};
+new MutationObserver(run).observe(num,{childList:true,characterData:true,subtree:true});
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){seen=true;run();o.disconnect()}}),{threshold:.35}).observe(book)})();
+// journal: book state (closed / open / end) for tilt and board
+(()=>{const st=document.querySelector('.bk-stage'),num=document.getElementById('bkNum');if(!st||!num)return;
+const set=()=>{const t=num.textContent;st.dataset.state=/^cover/i.test(t)?'closed':/^back/i.test(t)?'end':'open'};new MutationObserver(set).observe(num,{childList:true,characterData:true,subtree:true});set()})();
+// hero: wall leans gently toward the pointer
+(()=>{const hero=document.querySelector('.hero.h2'),par=hero&&hero.querySelector('.h2-par');if(!par||!matchMedia('(hover:hover)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;par.style.setProperty('--py',(x*7).toFixed(2)+'deg');par.style.setProperty('--px',(-y*3.5).toFixed(2)+'deg')});
+hero.addEventListener('pointerleave',()=>{par.style.removeProperty('--py');par.style.removeProperty('--px')})})();
+// gallery: 3D card tunnel
+(()=>{const T=document.getElementById('tun');if(!T)return;const ring=T.querySelector('.tun-ring'),cards=[...T.querySelectorAll('.tc')],cap=T.querySelector('.tun-cap'),capP=cap.querySelector('p'),capN=cap.querySelector('.tun-n'),COLS=+getComputedStyle(T).getPropertyValue('--cols'),STEP=360/COLS,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let rot=0,cur=0,ty=0,cty=0,focus=null,hot=null,seen=false,hover=false,drag=null,moved=0,vel=0,last=0,P=520,pitch=148;
+const read=()=>{const cs=getComputedStyle(T);P=parseFloat(cs.getPropertyValue('--P'));pitch=parseFloat(cs.getPropertyValue('--pitch'))};read();addEventListener('resize',read);
+const say=c=>{if(!c){cap.classList.remove('show');return}capN.textContent=String(cards.indexOf(c)+1).padStart(2,'0')+' / '+cards.length;capP.textContent=c.getAttribute('aria-label');cap.classList.add('show')};
+const setHot=c=>{if(hot===c)return;hot&&hot.classList.remove('hot');hot=c;c&&c.classList.add('hot');if(!focus)say(c)};
+const near=a=>{let d=(a-rot)%360;if(d>180)d-=360;if(d<-180)d+=360;return rot+d};
+const aim=c=>{rot=near(-(+c.style.getPropertyValue('--c'))*STEP);ty=-(+c.style.getPropertyValue('--r')-1.5)*pitch*.55-(innerWidth<=760?50:26)};
+const setFocus=c=>{focus&&focus.classList.remove('focus');focus=c;T.classList.toggle('has-focus',!!c);if(c){c.classList.add('focus');aim(c);vel=0;say(c)}else{ty=0;say(hot)}};
+const centre=()=>{const col=((Math.round(-rot/STEP)%COLS)+COLS)%COLS;return col};
+const pick=e=>{const b=T.getBoundingClientRect();if(focus){const f=focus.getBoundingClientRect();if(e.clientX>=f.left&&e.clientX<=f.right&&e.clientY>=f.top&&e.clientY<=f.bottom)return focus}
+ const cs=getComputedStyle(T),R=parseFloat(cs.getPropertyValue('--R')),cw=parseFloat(cs.getPropertyValue('--cw')),ch=parseFloat(cs.getPropertyValue('--ch')),x=e.clientX-(b.left+b.width/2),y=e.clientY-(b.top+b.height*.46),t=R/Math.hypot(x,P),th=Math.atan2(x,P)*180/Math.PI,a=-th-cur;
+ let col=Math.round(a/STEP);const off=(a-col*STEP)*Math.PI/180*R;col=((col%COLS)+COLS)%COLS;const Y=y*t-cty,rf=Y/pitch+1.5,row=Math.round(rf);if(Math.abs(off)>cw/2||Math.abs((rf-row)*pitch)>ch/2||row<0)return null;return cards[row*COLS+col]||null};
+const frame=t=>{const dt=Math.min(t-last,50);last=t;if(seen){if(!drag&&!focus){rot+=vel*dt;vel*=Math.pow(.94,dt/16);if(!still&&!hover&&Math.abs(vel)<.002&&document.activeElement!==T)rot-=dt*.0035}
+ cur+=(rot-cur)*Math.min(1,dt*.012);cty+=(ty-cty)*Math.min(1,dt*.01);ring.style.transform='translateZ('+P+'px) translateY('+cty.toFixed(1)+'px) rotateY('+cur.toFixed(3)+'deg)'}requestAnimationFrame(frame)};requestAnimationFrame(frame);
+new IntersectionObserver(es=>es.forEach(e=>seen=e.isIntersecting),{threshold:.05}).observe(T);
+T.addEventListener('pointerenter',()=>hover=true);T.addEventListener('pointerleave',()=>{hover=false;setHot(null)});
+T.addEventListener('pointerdown',e=>{if(e.target.closest('.tun-b,.tun-act'))return;drag={x:e.clientX,r:rot,t:performance.now(),lx:e.clientX};moved=0;vel=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));if(moved>6){T.classList.add('drag');if(focus)setFocus(null);rot=drag.r-dx*.11;const now=performance.now();vel=-(e.clientX-drag.lx)*.11/Math.max(now-drag.t,8);drag.lx=e.clientX;drag.t=now}});
+addEventListener('pointerup',()=>{if(!drag)return;drag=null;T.classList.remove('drag');if(Math.abs(vel)>.6)vel=Math.sign(vel)*.6});
+T.addEventListener('pointermove',e=>{if(drag&&moved>6)return;if(e.pointerType!=='mouse')return;const c=e.target.closest('.tun-top,.tun-cap')?null:pick(e);T.classList.toggle('pt',!!c);setHot(c)});
+T.addEventListener('click',e=>{if(moved>6){moved=0;return}const b=e.target.closest('.tun-b');if(b){if(focus){const k=cards.indexOf(focus),n=cards[(k-(+b.dataset.d)+cards.length)%cards.length];setFocus(n)}else{rot=Math.round(rot/STEP)*STEP+(+b.dataset.d)*STEP*2;vel=0}return}
+ if(e.target.closest('.tun-open'))return open();if(e.target.closest('.tun-x'))return setFocus(null);
+ if(e.target.closest('.tun-cap,.tun-top'))return;const c=pick(e);if(c){c===focus?open():setFocus(c)}else if(focus)setFocus(null)});
+const open=()=>{if(!focus)return;const lb=document.getElementById('lb');lb.querySelector('img').src=focus.dataset.full;lb.querySelector('img').alt=focus.getAttribute('aria-label');lb.querySelector('p').textContent=focus.getAttribute('aria-label');lb.classList.add('open')};
+T.addEventListener('keydown',e=>{if(e.target!==T)return;const k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'||k==='ArrowUp'||k==='ArrowDown'){e.preventDefault();
+  let c=focus||hot||cards[centre()+COLS];let i=cards.indexOf(c),col=i%COLS,row=(i-col)/COLS,rows=Math.ceil(cards.length/COLS);
+  if(k==='ArrowLeft')col=(col+1)%COLS;if(k==='ArrowRight')col=(col-1+COLS)%COLS;if(k==='ArrowUp')row=Math.max(0,row-1);if(k==='ArrowDown')row=Math.min(rows-1,row+1);
+  const n=cards[Math.min(row*COLS+col,cards.length-1)];if(focus)setFocus(n);else{setHot(n);rot=near(-col*STEP)}}
+ else if(k==='Enter'||k===' '){e.preventDefault();if(focus)open();else setFocus(hot||cards[centre()+COLS])}
+ else if(k==='Escape'&&focus){e.stopPropagation();setFocus(null)}});
+T.addEventListener('blur',()=>{if(!focus)setHot(null)})})();
 // recognition showcase
 (()=>{const root=document.querySelector('.sh');if(!root)return;const items=JSON.parse(root.dataset.items),tabs=[...root.querySelectorAll('.sh-tab')],figs=[...root.querySelectorAll('.sh-fig')],cap=root.querySelector('.sh-cap'),T=5000,still=matchMedia('(prefers-reduced-motion:reduce)').matches;let i=0,timer=null,seen=false;
 const show=(n,focus)=>{i=(n+items.length)%items.length;tabs.forEach((t,k)=>{const on=k===i;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;const b=t.querySelector('.sh-bar i');b.style.animation='none';b.offsetWidth;b.style.animation=''});figs.forEach((f,k)=>f.classList.toggle('on',k===i));
@@ -904,7 +1200,7 @@ const tx=st=>{if(mq.matches)return st.s==='R'?'-50%':'0%';return st.s==='R'?'-25
 const z=()=>leaves.forEach((l,i)=>{if(!l.dataset.anim)l.style.zIndex=l.classList.contains('flipped')?i+1:L-i+1});
 const setFlips=f=>{while(flips<f){const l=leaves[flips];l.dataset.anim=1;l.style.zIndex=L+5;l.classList.add('flipped');flips++;setTimeout(()=>{delete l.dataset.anim;z()},1000)}
  while(flips>f){flips--;const l=leaves[flips];l.dataset.anim=1;l.style.zIndex=L+5;l.classList.remove('flipped');setTimeout(()=>{delete l.dataset.anim;z()},1000)}};
-const label=st=>{if(st.f===0)return'Cover';if(st.f===L)return'Back cover';const a=(st.f-1)*2,b=a+1,T=(L-2)*2;if(st.f===1)return st.s==='L'?'Inside cover':st.s==='R'?'Page 1 of '+T:'Inside cover · Page 1';if(st.f===L-1)return st.s==='L'?'Page '+T+' of '+T:st.s==='R'?'Inside back cover':'Page '+T+' · Inside back cover';return st.s==='B'?'Pages '+a+'–'+b:'Page '+(st.s==='L'?a:b)+' of '+T};
+const label=st=>{if(st.f===0)return'Cover';if(st.f===L)return'Back cover';const a=st.f*2,b=a+1;return st.s==='B'?'Pages '+a+'–'+b:'Page '+(st.s==='L'?a:b)+' of '+(L*2)};
 const render=()=>{const st=states[idx];setFlips(st.f);book.style.transform='translateX('+tx(st)+')';num.textContent=label(st);prev.disabled=sl.disabled=idx===0;next.disabled=sr.disabled=idx===states.length-1;z()};
 const go=dir=>{const ni=idx+dir;if(ni<0||ni>=states.length)return;idx=ni;render()};
 const toFirst=()=>{const t=setInterval(()=>{if(idx===0)return clearInterval(t);go(-1)},180)};
@@ -923,7 +1219,7 @@ const nav=document.querySelector(".nav");const onS=()=>nav.classList.toggle("hid
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // counters
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/1600,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(el)}),{threshold:.5});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,suf=el.dataset.suffix||'';co.unobserve(el);if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=end+suf;return}const dur=end>12?2000:1400;el.textContent='0'+suf;let t0;const step=t=>{t0??=t;const p=Math.min((t-t0)/dur,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 // lightbox
 const lb=document.getElementById('lb'),li=lb.querySelector('img'),lp=lb.querySelector('p');
